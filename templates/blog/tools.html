@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}工具 · WarpBit{% endblock %}
+{% block body_class %}page-tools{% endblock %}
+
+{% block content %}
+    <section class="tools-hero">
+        <p class="hero-eyebrow">TOOLBOX</p>
+        <h2 class="tools-title">工具</h2>
+        <p class="tools-desc">一些日常会用到的小工具，全部在浏览器本地运行，数据不会上传。</p>
+        <span class="tools-status">持续更新</span>
+    </section>
+
+    <div class="tools-grid">
+        <article class="tool-card">
+            <h3>时间戳转换</h3>
+            <p class="tool-hint">在 Unix 时间戳与本地时间之间互转。</p>
+            <input class="tool-input" id="ts-input" type="text"
+                   placeholder="例如 1700000000 或 2026-11-22 22:00:00">
+            <div class="tool-actions">
+                <button type="button" data-ts="to-date">转日期</button>
+                <button type="button" data-ts="to-stamp">转时间戳</button>
+                <button type="button" data-ts="now">当前时间</button>
+            </div>
+            <output class="tool-output" id="ts-output">—</output>
+        </article>
+
+        <article class="tool-card">
+            <h3>JSON 格式化</h3>
+            <p class="tool-hint">格式化或压缩 JSON 文本，并提示语法错误。</p>
+            <textarea class="tool-input" id="json-input" rows="5"
+                      placeholder='{"hello": "world"}'></textarea>
+            <div class="tool-actions">
+                <button type="button" data-json="format">格式化</button>
+                <button type="button" data-json="minify">压缩</button>
+                <button type="button" data-json="clear">清空</button>
+            </div>
+            <output class="tool-output" id="json-output">—</output>
+        </article>
+
+        <article class="tool-card">
+            <h3>Base64 编解码</h3>
+            <p class="tool-hint">支持中文等 Unicode 字符的 Base64 编码与解码。</p>
+            <textarea class="tool-input" id="b64-input" rows="5"
+                      placeholder="输入要编码或解码的内容"></textarea>
+            <div class="tool-actions">
+                <button type="button" data-b64="encode">编码</button>
+                <button type="button" data-b64="decode">解码</button>
+                <button type="button" data-b64="clear">清空</button>
+            </div>
+            <output class="tool-output" id="b64-output">—</output>
+        </article>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/tools.js' %}"></script>
+{% endblock %}

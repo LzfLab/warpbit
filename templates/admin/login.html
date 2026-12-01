@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 · WarpBit</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-shell">
+            <aside class="auth-visual">
+                <a class="auth-brand" href="{% url 'blog:post_list' %}">
+                    <span class="auth-brand-mark">W</span>
+                    <span>WarpBit</span>
+                </a>
+
+                <div class="auth-visual-text">
+                    <p class="auth-eyebrow">ADMIN CONSOLE</p>
+                    <h1>欢迎回来</h1>
+                    <p>登录后即可管理后台数据、标签与评论。</p>
+                </div>
+
+                <p class="auth-visual-foot">&copy; 2026 WarpBit</p>
+            </aside>
+
+            <main class="auth-panel">
+                <div class="auth-card">
+                    <h2 class="auth-title">登录</h2>
+                    <p class="auth-subtitle">请输入管理员账号以继续</p>
+
+                    {% if form.errors %}
+                        <div class="auth-error" role="alert">
+                            {% if form.non_field_errors %}
+                                {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+                            {% else %}
+                                用户名或密码不正确，请重试。
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <form class="auth-form" method="post" action="{{ app_path }}">
+                        {% csrf_token %}
+                        <div class="auth-field">
+                            <label for="id_username">用户名</label>
+                            <input type="text" name="username" id="id_username"
+                                   value="{{ form.username.value|default:'' }}"
+                                   placeholder="请输入用户名"
+                                   autofocus autocapitalize="none" autocomplete="username"
+                                   maxlength="254" required>
+                            {{ form.username.errors }}
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="id_password">密码</label>
+                            <input type="password" name="password" id="id_password"
+                                   placeholder="请输入密码"
+                                   autocomplete="current-password" required>
+                            {{ form.password.errors }}
+                        </div>
+
+                        <input type="hidden" name="next" value="{{ next }}">
+
+                        <button type="submit" class="auth-submit">登录</button>
+                    </form>
+
+                    <div class="auth-links">
+                        {% url 'admin_password_reset' as password_reset_url %}
+                        {% if password_reset_url %}
+                            <a href="{{ password_reset_url }}">忘记密码？</a>
+                        {% endif %}
+                        <a href="{% url 'blog:post_list' %}">&larr; 返回首页</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

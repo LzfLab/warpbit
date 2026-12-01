@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WarpBit{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261125f">
+</head>
+<body class="{% block body_class %}page-default{% endblock %}">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'blog:post_list' %}">
+                <span class="brand-mark">W</span>
+                <span class="brand-name">WarpBit</span>
+            </a>
+
+            <div class="header-right">
+                <nav class="nav-links">
+                    <a href="{% url 'blog:post_list' %}" {% if request.resolver_match.url_name == 'post_list' or request.resolver_match.url_name == 'post_list_by_tag' %}class="is-active"{% endif %}>首页</a>
+                    <a href="{% url 'blog:yugioh' %}" {% if request.resolver_match.url_name == 'yugioh' %}class="is-active"{% endif %}>游戏王</a>
+                    <a href="{% url 'blog:tools' %}" {% if request.resolver_match.url_name == 'tools' %}class="is-active"{% endif %}>工具</a>
+                    <a href="{% url 'blog:post_feed' %}">RSS</a>
+                </nav>
+
+                <form class="search-form" action="{% url 'blog:post_list' %}" method="get">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+                    </svg>
+                    <input type="search" name="q" placeholder="搜索文章…" aria-label="搜索" value="{{ request.GET.q|default:'' }}">
+                    <button type="submit">搜索</button>
+                </form>
+
+                <div class="auth-menu">
+                    {% if user.is_authenticated %}
+                        <div class="user-menu">
+                            <span class="user-chip">
+                                <span class="user-avatar">{{ user.username|first|upper }}</span>
+                                <span class="user-name">{{ user.username }}</span>
+                            </span>
+                            <form class="logout-form" method="post" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="logout-btn" aria-label="退出登录">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                        <polyline points="16 17 21 12 16 7"></polyline>
+                                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                                    </svg>
+                                    退出
+                                </button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <a class="login-link" href="/admin/login/">登录</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand">WarpBit</p>
+            <p class="footer-note">&copy; 2026 · 基于 Django 构建 · 用文字记录思考</p>
+            <div class="footer-links">
+                <a href="{% url 'blog:post_list' %}">首页</a>
+                <a href="{% url 'blog:post_archive' %}">归档</a>
+                <a href="{% url 'blog:post_feed' %}">RSS 订阅</a>
+            </div>
+        </div>
+    </footer>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

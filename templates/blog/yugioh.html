@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}游戏王 · WarpBit{% endblock %}
+{% block body_class %}page-yugioh{% endblock %}
+
+{% block content %}
+    <section class="yu-hero">
+        <p class="hero-eyebrow">YU-GI-OH!</p>
+        <h2 class="yu-title">游戏王</h2>
+        <p class="yu-desc">卡组构筑、对局复盘与单卡收藏，都会在这里慢慢更新。</p>
+        <span class="yu-status">内容建设中</span>
+    </section>
+
+    <div class="yu-grid">
+        <article class="yu-card">
+            <h3>卡组分享</h3>
+            <p>记录正在使用的卡组、构筑思路与调整过程。</p>
+        </article>
+        <article class="yu-card">
+            <h3>对局复盘</h3>
+            <p>复盘有意思的对局，总结操作与判断上的得失。</p>
+        </article>
+        <article class="yu-card">
+            <h3>单卡收藏</h3>
+            <p>晒一晒喜欢的卡图与收藏，聊聊它们背后的故事。</p>
+        </article>
+
+        <a class="yu-card yu-card-link" href="{% url 'blog:gomoku' %}">
+            <span class="yu-card-badge">小游戏</span>
+            <h3>五子棋</h3>
+            <p>和 AI 对弈，或和朋友来一局本地五子棋。</p>
+            <span class="yu-card-cta">开始对弈 →</span>
+        </a>
+    </div>
+{% endblock %}

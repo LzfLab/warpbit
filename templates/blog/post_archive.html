@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}文章归档 · WarpBit{% endblock %}
+{% block body_class %}page-archive{% endblock %}
+
+{% block content %}
+    <h2 class="page-title">文章归档</h2>
+    {% regroup posts by publish.year as year_list %}
+    {% for year in year_list %}
+        <div class="archive-year">
+            <h3>{{ year.grouper }} 年</h3>
+            {% regroup year.list by publish.month as month_list %}
+            {% for month in month_list %}
+                <div class="archive-month">
+                    <h4>{{ month.grouper }} 月</h4>
+                    <ul>
+                        {% for post in month.list %}
+                            <li>
+                                <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+                                <span class="archive-date">{{ post.publish|date:"Y-m-d" }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+    {% empty %}
+        <p class="empty">还没有文章。</p>
+    {% endfor %}
+{% endblock %}
