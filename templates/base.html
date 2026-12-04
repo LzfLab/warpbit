@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}WarpBit{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261201a">
+    <link rel="alternate" type="application/rss+xml" title="WarpBit RSS" href="{% url 'blog:post_feed' %}">
+    <link rel="alternate" type="application/atom+xml" title="WarpBit Atom" href="{% url 'blog:post_feed_atom' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261201b">
 </head>
 <body class="{% block body_class %}page-default{% endblock %}">
     <header class="site-header">
@@ -20,7 +22,7 @@
                     <a href="{% url 'blog:post_list' %}" {% if request.resolver_match.url_name == 'post_list' or request.resolver_match.url_name == 'post_list_by_tag' %}class="is-active"{% endif %}>首页</a>
                     <a href="{% url 'blog:yugioh' %}" {% if request.resolver_match.url_name == 'yugioh' %}class="is-active"{% endif %}>游戏王</a>
                     <a href="{% url 'blog:tools' %}" {% if request.resolver_match.url_name == 'tools' %}class="is-active"{% endif %}>工具</a>
-                    <a href="{% url 'blog:post_feed' %}">RSS</a>
+                    <a href="{% url 'blog:subscribe' %}" {% if request.resolver_match.url_name == 'subscribe' %}class="is-active"{% endif %}>订阅</a>
                 </nav>
 
                 <form class="search-form" action="{% url 'blog:post_list' %}" method="get">
@@ -73,7 +75,7 @@
             <div class="footer-links">
                 <a href="{% url 'blog:post_list' %}">首页</a>
                 <a href="{% url 'blog:post_archive' %}">归档</a>
-                <a href="{% url 'blog:post_feed' %}">RSS 订阅</a>
+                <a href="{% url 'blog:subscribe' %}">订阅</a>
             </div>
         </div>
     </footer>

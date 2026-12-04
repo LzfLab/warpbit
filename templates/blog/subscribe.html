@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}订阅 · WarpBit{% endblock %}
+{% block body_class %}page-subscribe{% endblock %}
+
+{% block content %}
+    <section class="yu-hero subscribe-hero">
+        <p class="hero-eyebrow">SUBSCRIBE</p>
+        <h2 class="yu-title">订阅更新</h2>
+        <p class="yu-desc">用任意 RSS 阅读器订阅本站，新文章发布后会自动推送，不必反复回访。</p>
+        <span class="yu-status">RSS / Atom</span>
+    </section>
+
+    <div class="subscribe-layout">
+        <section class="subscribe-card">
+            <h3>选择订阅方式</h3>
+            <p class="subscribe-hint">把下面的链接添加到阅读器，或直接点按钮一键订阅。</p>
+
+            <div class="feed-options">
+                <div class="feed-option">
+                    <div class="feed-option-head">
+                        <span class="feed-badge">RSS</span>
+                        <code class="feed-url">{{ rss_url }}</code>
+                    </div>
+                    <div class="feed-actions">
+                        <button type="button" data-copy="{{ rss_url }}">复制链接</button>
+                        <a href="{{ rss_url }}" target="_blank" rel="noopener">查看源</a>
+                    </div>
+                </div>
+
+                <div class="feed-option">
+                    <div class="feed-option-head">
+                        <span class="feed-badge">ATOM</span>
+                        <code class="feed-url">{{ atom_url }}</code>
+                    </div>
+                    <div class="feed-actions">
+                        <button type="button" data-copy="{{ atom_url }}">复制链接</button>
+                        <a href="{{ atom_url }}" target="_blank" rel="noopener">查看源</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reader-links">
+                <a class="reader-link" href="{{ feedly_url }}" target="_blank" rel="noopener">用 Feedly 订阅</a>
+                <a class="reader-link" href="{{ inoreader_url }}" target="_blank" rel="noopener">用 Inoreader 订阅</a>
+            </div>
+        </section>
+
+        <section class="subscribe-card">
+            <h3>最新文章</h3>
+            {% if posts %}
+                <ul class="preview-list">
+                    {% for post in posts %}
+                        <li>
+                            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+                            <span class="preview-date">{{ post.publish|date:"Y-m-d" }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="preview-empty">还没有已发布的文章，订阅后新文章会第一时间送达。</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        (function () {
+            var toast = document.getElementById('copy-toast');
+            var timer;
+
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add('is-visible');
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                    toast.classList.remove('is-visible');
+                }, 1600);
+            }
+
+            function fallbackCopy(text) {
+                var area = document.createElement('textarea');
+                area.value = text;
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('链接已复制');
+                } catch (error) {
+                    showToast('复制失败，请手动选择');
+                }
+                document.body.removeChild(area);
+            }
+
+            document.querySelectorAll('[data-copy]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var text = button.getAttribute('data-copy');
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(function () {
+                            showToast('链接已复制');
+                        }, function () {
+                            fallbackCopy(text);
+                        });
+                    } else {
+                        fallbackCopy(text);
+                    }
+                });
+            });
+        })();
+    </script>
+{% endblock %}

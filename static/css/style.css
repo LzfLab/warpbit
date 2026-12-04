@@ -1528,6 +1528,195 @@ main {
     color: #fff;
 }
 
+/* ---------- Subscribe ---------- */
+.subscribe-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.subscribe-hero .yu-status {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+}
+
+.subscribe-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+.subscribe-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.subscribe-hint {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.feed-options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.feed-option {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    background: linear-gradient(180deg, #ffffff, #fbfbfe);
+}
+
+.feed-option-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    min-width: 0;
+}
+
+.feed-badge {
+    flex-shrink: 0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.feed-url {
+    min-width: 0;
+    color: var(--ink-soft);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+}
+
+.feed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.feed-actions button,
+.feed-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.feed-actions button:hover,
+.feed-actions a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.reader-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+}
+
+.reader-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #f1f2f8;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.reader-link:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.preview-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.preview-list li {
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.preview-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.preview-list a {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.preview-list a:hover {
+    color: var(--accent);
+}
+
+.preview-date {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.preview-empty {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.copy-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 100;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 0.82rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.copy-toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
     .home-layout {
@@ -1541,6 +1730,10 @@ main {
 
     .home-hero {
         padding: 44px 36px;
+    }
+
+    .subscribe-layout {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -1775,6 +1968,18 @@ main {
 
     .gomoku-panel {
         padding: 14px;
+    }
+
+    .subscribe-card {
+        padding: 20px 16px;
+    }
+
+    .feed-option {
+        padding: 14px;
+    }
+
+    .feed-option-head {
+        flex-wrap: wrap;
     }
 
     .gomoku-modes {
