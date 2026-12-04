@@ -11,6 +11,49 @@ from .models import Post, Tag
 
 PAGE_SIZE = 5
 
+AI_SOURCE_GROUPS = [
+    {
+        'title': '官方博客',
+        'desc': '一线 AI 实验室与公司的第一手发布。',
+        'links': [
+            {'name': 'OpenAI', 'url': 'https://openai.com/news/', 'desc': '模型、产品与安全研究动态。', 'tag': '官方'},
+            {'name': 'Anthropic', 'url': 'https://www.anthropic.com/news', 'desc': 'Claude 系列模型与研究进展。', 'tag': '官方'},
+            {'name': 'Google DeepMind', 'url': 'https://deepmind.google/discover/blog/', 'desc': '前沿研究与模型发布。', 'tag': '官方'},
+            {'name': 'Meta AI', 'url': 'https://ai.meta.com/blog/', 'desc': '开源模型与 AI 研究。', 'tag': '官方'},
+            {'name': 'Microsoft Research', 'url': 'https://www.microsoft.com/en-us/research/blog/', 'desc': '研究院论文与技术博客。', 'tag': '官方'},
+            {'name': 'Hugging Face', 'url': 'https://huggingface.co/blog', 'desc': '开源模型、数据集与工具生态。', 'tag': '社区'},
+        ],
+    },
+    {
+        'title': '科技媒体',
+        'desc': '关注 AI 行业动态与产品趋势的媒体。',
+        'links': [
+            {'name': 'The Verge AI', 'url': 'https://www.theverge.com/ai-artificial-intelligence', 'desc': 'AI 产品与行业新闻。', 'tag': '媒体'},
+            {'name': 'MIT Technology Review', 'url': 'https://www.technologyreview.com/topic/artificial-intelligence/', 'desc': '深度报道与技术评论。', 'tag': '媒体'},
+            {'name': 'The Decoder', 'url': 'https://the-decoder.com/', 'desc': '聚焦 AI 的英文科技媒体。', 'tag': '媒体'},
+            {'name': 'VentureBeat AI', 'url': 'https://venturebeat.com/category/ai/', 'desc': '企业级 AI 与创业资讯。', 'tag': '媒体'},
+            {'name': 'TechCrunch AI', 'url': 'https://techcrunch.com/category/artificial-intelligence/', 'desc': 'AI 创业与融资动态。', 'tag': '媒体'},
+        ],
+    },
+    {
+        'title': '论文与研究',
+        'desc': '追踪最新论文与研究成果。',
+        'links': [
+            {'name': 'arXiv cs.AI', 'url': 'https://arxiv.org/list/cs.AI/recent', 'desc': '人工智能方向最新预印本。', 'tag': '论文'},
+            {'name': 'Papers with Code', 'url': 'https://paperswithcode.com/', 'desc': '论文、代码与榜单合集。', 'tag': '论文'},
+            {'name': 'Semantic Scholar', 'url': 'https://www.semanticscholar.org/', 'desc': 'AI 驱动的学术文献检索。', 'tag': '学术'},
+        ],
+    },
+    {
+        'title': '中文资讯',
+        'desc': '中文视角下的 AI 报道与解读。',
+        'links': [
+            {'name': '机器之心', 'url': 'https://www.jiqizhixin.com/', 'desc': 'AI 技术与产业报道。', 'tag': '中文'},
+            {'name': '量子位', 'url': 'https://www.qbitai.com/', 'desc': '前沿 AI 资讯与解读。', 'tag': '中文'},
+        ],
+    },
+]
+
 
 def post_list(request, tag_slug=None):
     published = Post.objects.filter(status='published')
@@ -112,3 +155,7 @@ def subscribe(request):
             'inoreader_url': 'https://www.inoreader.com/?add_feed=' + quote(rss_url, safe=''),
         },
     )
+
+
+def ai_news(request):
+    return render(request, 'blog/ai_news.html', {'groups': AI_SOURCE_GROUPS})

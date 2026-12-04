@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}AI资讯 · WarpBit{% endblock %}
+{% block body_class %}page-ai{% endblock %}
+
+{% block content %}
+    <section class="tools-hero ai-hero">
+        <p class="hero-eyebrow">AI RADAR</p>
+        <h2 class="tools-title">AI 资讯</h2>
+        <p class="tools-desc">精选值得长期关注的 AI 官方博客、科技媒体与研究来源，一站直达。</p>
+        <span class="tools-status">持续更新</span>
+    </section>
+
+    {% for group in groups %}
+        <section class="ai-group">
+            <div class="ai-group-head">
+                <h3>{{ group.title }}</h3>
+                <p>{{ group.desc }}</p>
+            </div>
+            <div class="ai-grid">
+                {% for link in group.links %}
+                    <a class="ai-card" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+                        <span class="ai-avatar" aria-hidden="true">{{ link.name|first }}</span>
+                        <span class="ai-card-body">
+                            <span class="ai-card-title">
+                                {{ link.name }}
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17 17 7"></path>
+                                    <path d="M8 7h9v9"></path>
+                                </svg>
+                            </span>
+                            <span class="ai-card-desc">{{ link.desc }}</span>
+                            <span class="ai-card-tag">{{ link.tag }}</span>
+                        </span>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    {% endfor %}
+{% endblock %}

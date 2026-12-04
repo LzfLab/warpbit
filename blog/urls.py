@@ -12,6 +12,7 @@ urlpatterns = [
     path('yugioh/', views.yugioh, name='yugioh'),
     path('gomoku/', views.gomoku, name='gomoku'),
     path('tools/', views.tools, name='tools'),
+    path('ai/', views.ai_news, name='ai_news'),
     path('subscribe/', views.subscribe, name='subscribe'),
     path('feed/rss/', LatestPostsFeed(), name='post_feed'),
     path('feed/atom/', LatestPostsAtomFeed(), name='post_feed_atom'),

@@ -7,7 +7,7 @@
     <title>{% block title %}WarpBit{% endblock %}</title>
     <link rel="alternate" type="application/rss+xml" title="WarpBit RSS" href="{% url 'blog:post_feed' %}">
     <link rel="alternate" type="application/atom+xml" title="WarpBit Atom" href="{% url 'blog:post_feed_atom' %}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261201b">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261201c">
 </head>
 <body class="{% block body_class %}page-default{% endblock %}">
     <header class="site-header">
@@ -20,6 +20,7 @@
             <div class="header-right">
                 <nav class="nav-links">
                     <a href="{% url 'blog:post_list' %}" {% if request.resolver_match.url_name == 'post_list' or request.resolver_match.url_name == 'post_list_by_tag' %}class="is-active"{% endif %}>首页</a>
+                    <a href="{% url 'blog:ai_news' %}" {% if request.resolver_match.url_name == 'ai_news' %}class="is-active"{% endif %}>AI资讯</a>
                     <a href="{% url 'blog:yugioh' %}" {% if request.resolver_match.url_name == 'yugioh' %}class="is-active"{% endif %}>游戏王</a>
                     <a href="{% url 'blog:tools' %}" {% if request.resolver_match.url_name == 'tools' %}class="is-active"{% endif %}>工具</a>
                     <a href="{% url 'blog:subscribe' %}" {% if request.resolver_match.url_name == 'subscribe' %}class="is-active"{% endif %}>订阅</a>
