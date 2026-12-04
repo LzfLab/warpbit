@@ -309,3 +309,22 @@ a:hover {
         max-width: none;
     }
 }
+
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 20px 14px;
+    }
+
+    .auth-visual {
+        padding: 24px 20px;
+        gap: 20px;
+    }
+
+    .auth-visual-text h1 {
+        font-size: 1.55rem;
+    }
+
+    .auth-panel {
+        padding: 28px 20px 34px;
+    }
+}

@@ -52,6 +52,25 @@ input:focus-visible {
     outline-offset: 2px;
 }
 
+img,
+video,
+iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+pre {
+    overflow-x: auto;
+}
+
+.post-body,
+.post-excerpt,
+.comment-body,
+.about-text {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
 .container {
     width: 100%;
     max-width: 1120px;
@@ -1526,86 +1545,86 @@ main {
 }
 
 @media (max-width: 720px) {
+    .container {
+        padding: 0 18px;
+    }
+
+    main {
+        padding: 24px 0 56px;
+    }
+
+    /* 手机上让顶栏自然滚动，避免过高的吸顶栏遮挡内容 */
+    .site-header {
+        position: static;
+    }
+
     .header-inner {
         height: auto;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 14px;
-        padding: 14px 0;
-    }
-
-    .header-right {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-    }
-
-    .nav-links {
-        gap: 18px;
         flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 16px;
+        padding: 12px 0;
     }
 
-    .nav-links a.is-active::after {
-        bottom: -6px;
+    /* 拆开 header-right，让内部元素参与顶栏的换行布局 */
+    .header-right {
+        display: contents;
+    }
+
+    .brand {
+        order: 1;
+    }
+
+    .brand-mark {
+        width: 30px;
+        height: 30px;
     }
 
     .auth-menu {
+        order: 2;
+        margin-left: auto;
         padding-left: 0;
-        margin-left: 0;
         border-left: none;
     }
 
-    .search-form input {
-        width: 100%;
+    .nav-links {
+        order: 3;
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links a.is-active::after {
+        bottom: -8px;
     }
 
     .search-form {
+        order: 4;
+        flex: 1 1 100%;
         width: 100%;
     }
 
     .search-form input {
         flex: 1;
+        width: auto;
+        min-width: 0;
     }
 
     .home-hero {
-        padding: 36px 26px;
+        padding: 34px 24px;
         border-radius: 20px;
+        margin-bottom: 28px;
     }
 
     .hero-stats {
-        gap: 24px;
+        gap: 22px;
     }
 
     .hero-cta {
         width: 100%;
         justify-content: center;
-    }
-
-    .post-card {
-        padding: 22px;
-    }
-
-    .post-detail,
-    .comments {
-        padding: 26px 22px;
-    }
-
-    .post-detail .post-title {
-        font-size: 1.55rem;
-    }
-
-    .archive-year {
-        padding: 22px;
-    }
-
-    .yu-hero {
-        padding: 32px 24px;
-        border-radius: 20px;
-    }
-
-    .gomoku-panel {
-        padding: 20px;
-        border-radius: 20px;
     }
 
     .quick-links-grid {
@@ -1614,6 +1633,164 @@ main {
     }
 
     .quick-link {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
         min-height: auto;
+        padding: 16px 18px;
+    }
+
+    .quick-link-text {
+        flex: 1;
+        width: auto;
+        padding-right: 16px;
+    }
+
+    .post-card {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .post-detail,
+    .comments {
+        padding: 24px 20px;
+    }
+
+    .post-detail .post-title {
+        font-size: 1.55rem;
+    }
+
+    .archive-year {
+        padding: 20px;
+    }
+
+    .yu-hero,
+    .tools-hero {
+        padding: 32px 22px;
+        border-radius: 20px;
+    }
+
+    .yu-grid,
+    .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .yu-card,
+    .tool-card {
+        padding: 20px;
+    }
+
+    .gomoku-panel {
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 14px;
+    }
+
+    .header-inner {
+        gap: 8px 12px;
+    }
+
+    .nav-links {
+        gap: 6px 14px;
+        font-size: 0.9rem;
+    }
+
+    .home-hero {
+        padding: 28px 18px;
+        border-radius: 18px;
+    }
+
+    .hero-title {
+        font-size: 1.65rem;
+    }
+
+    .hero-desc {
+        font-size: 0.95rem;
+        margin-bottom: 22px;
+    }
+
+    .hero-stats {
+        gap: 16px;
+    }
+
+    .stat strong {
+        font-size: 1.35rem;
+    }
+
+    .page-title {
+        font-size: 1.4rem;
+    }
+
+    .post-card {
+        padding: 16px;
+    }
+
+    .post-card .post-title {
+        font-size: 1.15rem;
+    }
+
+    .post-detail,
+    .comments {
+        padding: 20px 16px;
+    }
+
+    .post-detail .post-title {
+        font-size: 1.35rem;
+    }
+
+    .post-body {
+        font-size: 0.98rem;
+    }
+
+    .archive-year {
+        padding: 16px;
+    }
+
+    .archive-month li {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .yu-hero,
+    .tools-hero {
+        padding: 26px 18px;
+    }
+
+    .yu-title,
+    .tools-title {
+        font-size: 1.6rem;
+    }
+
+    .gomoku-panel {
+        padding: 14px;
+    }
+
+    .gomoku-modes {
+        width: 100%;
+    }
+
+    .gomoku-modes button {
+        flex: 1;
+        padding: 7px 10px;
+    }
+
+    .gomoku-actions button {
+        flex: 1;
+    }
+
+    .comment-form button {
+        width: 100%;
     }
 }
