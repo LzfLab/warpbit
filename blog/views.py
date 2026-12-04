@@ -54,6 +54,149 @@ AI_SOURCE_GROUPS = [
     },
 ]
 
+VPS_PLANS = [
+    {
+        'provider': '搬瓦工',
+        'plan': 'CN2 GIA-E 20G',
+        'region': '美国 · 洛杉矶',
+        'specs': '2 核 / 1G / 20G SSD / 1T 流量',
+        'price': '$49.99 / 季',
+        'status': 'in_stock',
+        'status_label': '有货',
+        'url': 'https://bwh81.net/',
+    },
+    {
+        'provider': 'DMIT',
+        'plan': 'LAX Pro CN2 GIA',
+        'region': '美国 · 洛杉矶',
+        'specs': '2 核 / 2G / 40G SSD / 1T 流量',
+        'price': '$36.9 起 / 年',
+        'status': 'in_stock',
+        'status_label': '有货',
+        'url': 'https://www.dmit.io/',
+    },
+    {
+        'provider': 'RackNerd',
+        'plan': '1G KVM 特价',
+        'region': '美国 · 多机房',
+        'specs': '1 核 / 1G / 20G SSD / 1T 流量',
+        'price': '$12.99 / 年',
+        'status': 'in_stock',
+        'status_label': '有货',
+        'url': 'https://www.racknerd.com/',
+    },
+    {
+        'provider': 'CloudCone',
+        'plan': '1G SSD VPS',
+        'region': '美国 · 洛杉矶',
+        'specs': '2 核 / 1G / 30G SSD / 2T 流量',
+        'price': '$14.99 / 年',
+        'status': 'in_stock',
+        'status_label': '有货',
+        'url': 'https://cloudcone.com/',
+    },
+    {
+        'provider': 'Hetzner',
+        'plan': 'CX22',
+        'region': '欧洲 · 德国/芬兰',
+        'specs': '2 核 / 4G / 40G SSD / 20T 流量',
+        'price': '€3.79 / 月',
+        'status': 'in_stock',
+        'status_label': '有货',
+        'url': 'https://www.hetzner.com/',
+    },
+    {
+        'provider': 'Vultr',
+        'plan': 'High Frequency 1G',
+        'region': '全球 · 多机房',
+        'specs': '1 核 / 1G / 32G NVMe / 1T 流量',
+        'price': '$6 / 月',
+        'status': 'in_stock',
+        'status_label': '有货',
+        'url': 'https://www.vultr.com/',
+    },
+    {
+        'provider': 'DigitalOcean',
+        'plan': 'Basic Droplet',
+        'region': '全球 · 多机房',
+        'specs': '1 核 / 1G / 25G SSD / 1T 流量',
+        'price': '$6 / 月',
+        'status': 'in_stock',
+        'status_label': '有货',
+        'url': 'https://www.digitalocean.com/',
+    },
+    {
+        'provider': 'Linode',
+        'plan': 'Nanode 1G',
+        'region': '全球 · 多机房',
+        'specs': '1 核 / 1G / 25G SSD / 1T 流量',
+        'price': '$5 / 月',
+        'status': 'in_stock',
+        'status_label': '有货',
+        'url': 'https://www.linode.com/',
+    },
+    {
+        'provider': 'HostHatch',
+        'plan': '2G NVMe',
+        'region': '美国 · 洛杉矶',
+        'specs': '1 核 / 2G / 20G NVMe / 2T 流量',
+        'price': '$25 / 年',
+        'status': 'out_of_stock',
+        'status_label': '缺货',
+        'url': 'https://hosthatch.com/',
+    },
+    {
+        'provider': 'GreenCloud',
+        'plan': '1G 洛杉矶',
+        'region': '美国 · 洛杉矶',
+        'specs': '1 核 / 1G / 15G SSD / 500G 流量',
+        'price': '$25 / 年',
+        'status': 'out_of_stock',
+        'status_label': '缺货',
+        'url': 'https://greencloudvps.com/',
+    },
+    {
+        'provider': '搬瓦工',
+        'plan': 'The Plan',
+        'region': '美国 · 多机房',
+        'specs': '2 核 / 2G / 40G SSD / 2T 流量',
+        'price': '$99.99 / 年',
+        'status': 'out_of_stock',
+        'status_label': '缺货',
+        'url': 'https://bwh81.net/',
+    },
+    {
+        'provider': 'Oracle Cloud',
+        'plan': 'Always Free',
+        'region': '全球 · 多区域',
+        'specs': '4 核 / 24G / 200G 存储',
+        'price': '免费额度',
+        'status': 'presale',
+        'status_label': '需申请',
+        'url': 'https://www.oracle.com/cloud/free/',
+    },
+    {
+        'provider': '阿里云国际',
+        'plan': '轻量应用服务器',
+        'region': '香港 / 新加坡',
+        'specs': '2 核 / 2G / 40G SSD / 1T 流量',
+        'price': '¥24 起 / 月',
+        'status': 'unknown',
+        'status_label': '待确认',
+        'url': 'https://www.alibabacloud.com/',
+    },
+    {
+        'provider': '腾讯云国际',
+        'plan': 'Lighthouse',
+        'region': '香港 / 新加坡',
+        'specs': '2 核 / 2G / 40G SSD / 1T 流量',
+        'price': '以官网为准',
+        'status': 'unknown',
+        'status_label': '待确认',
+        'url': 'https://www.tencentcloud.com/',
+    },
+]
+
 
 def post_list(request, tag_slug=None):
     published = Post.objects.filter(status='published')
@@ -159,3 +302,11 @@ def subscribe(request):
 
 def ai_news(request):
     return render(request, 'blog/ai_news.html', {'groups': AI_SOURCE_GROUPS})
+
+
+def vps_news(request):
+    plans = VPS_PLANS
+    counts = {'all': len(plans)}
+    for key in ('in_stock', 'out_of_stock', 'presale', 'unknown'):
+        counts[key] = sum(1 for plan in plans if plan['status'] == key)
+    return render(request, 'blog/vps_news.html', {'plans': plans, 'counts': counts})
