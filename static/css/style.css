@@ -1356,6 +1356,161 @@ main {
     cursor: not-allowed;
 }
 
+/* ---------- Snake ---------- */
+.snake-hud {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.snake-score-box {
+    min-width: 110px;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #f8f9fd;
+    text-align: center;
+}
+
+.snake-score-box span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.snake-score-box strong {
+    font-size: 1.35rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.snake-status::before {
+    background: #22c55e;
+    box-shadow: none;
+}
+
+.snake-status[data-state="ready"]::before {
+    background: #94a3b8;
+}
+
+.snake-status[data-state="paused"]::before {
+    background: #f59e0b;
+}
+
+.snake-status[data-state="over"]::before {
+    background: #ef4444;
+}
+
+.snake-board {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+}
+
+.snake-board canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    touch-action: none;
+}
+
+.snake-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(8, 12, 22, 0.66);
+    backdrop-filter: blur(2px);
+    text-align: center;
+}
+
+.snake-overlay[hidden] {
+    display: none;
+}
+
+.snake-overlay-card h4 {
+    margin-bottom: 6px;
+    color: #ffffff;
+    font-size: 1.25rem;
+}
+
+.snake-overlay-card p {
+    margin-bottom: 16px;
+    color: #aab3d4;
+    font-size: 0.88rem;
+}
+
+.snake-overlay-card button {
+    padding: 9px 24px;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.snake-overlay-card button:hover {
+    background: var(--accent-strong);
+}
+
+.snake-dpad {
+    display: none;
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(3, 52px);
+    gap: 8px;
+    justify-content: center;
+    margin: 18px auto 0;
+}
+
+.snake-dpad button {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.snake-dpad button:hover,
+.snake-dpad button:active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.snake-dpad button[data-dir="up"] {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.snake-dpad button[data-dir="left"] {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.snake-dpad button[data-dir="down"] {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.snake-dpad button[data-dir="right"] {
+    grid-column: 3;
+    grid-row: 2;
+}
+
 /* ---------- Tools ---------- */
 .tools-hero {
     position: relative;
@@ -2255,6 +2410,10 @@ main {
         border-radius: 20px;
     }
 
+    .snake-dpad {
+        display: grid;
+    }
+
     .vps-hero {
         padding: 32px 22px;
     }
@@ -2392,6 +2551,17 @@ main {
 
     .gomoku-panel {
         padding: 14px;
+    }
+
+    .snake-dpad {
+        grid-template-columns: repeat(3, 46px);
+        grid-template-rows: repeat(3, 46px);
+        gap: 6px;
+    }
+
+    .snake-score-box {
+        min-width: 90px;
+        padding: 8px 14px;
     }
 
     .subscribe-card {

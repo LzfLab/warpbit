@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}贪吃蛇 · WarpBit{% endblock %}
+{% block body_class %}page-snake{% endblock %}
+
+{% block content %}
+    <section class="yu-hero snake-hero">
+        <p class="hero-eyebrow">SNAKE</p>
+        <h2 class="yu-title">贪吃蛇</h2>
+        <p class="yu-desc">吃掉果实让身体变长，别撞到墙和自己。方向键 / WASD 控制，手机可滑动或点方向键。</p>
+        <span class="yu-status">街机小游戏</span>
+    </section>
+
+    <div class="gomoku-panel snake-panel">
+        <div class="gomoku-head">
+            <div>
+                <h3>贪吃蛇</h3>
+                <p class="gomoku-sub">每吃到一个果实得 10 分，速度会逐渐加快。</p>
+            </div>
+            <span class="gomoku-status snake-status" id="snake-status" data-state="ready">准备开始</span>
+        </div>
+
+        <div class="snake-hud">
+            <div class="snake-score-box">
+                <span>得分</span>
+                <strong id="snake-score">0</strong>
+            </div>
+            <div class="snake-score-box">
+                <span>最高分</span>
+                <strong id="snake-best">0</strong>
+            </div>
+        </div>
+
+        <div class="snake-board">
+            <canvas id="snake-canvas" width="560" height="560" aria-label="贪吃蛇游戏区域"></canvas>
+            <div class="snake-overlay" id="snake-overlay">
+                <div class="snake-overlay-card">
+                    <h4 id="snake-overlay-title">准备开始</h4>
+                    <p id="snake-overlay-text">按方向键、WASD 或点击开始按钮</p>
+                    <button type="button" id="snake-overlay-btn">开始游戏</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="snake-dpad" aria-label="方向控制">
+            <button type="button" data-dir="up" aria-label="上">↑</button>
+            <button type="button" data-dir="left" aria-label="左">←</button>
+            <button type="button" data-dir="down" aria-label="下">↓</button>
+            <button type="button" data-dir="right" aria-label="右">→</button>
+        </div>
+
+        <div class="gomoku-actions">
+            <button type="button" id="snake-restart">重新开始</button>
+            <button type="button" id="snake-pause">暂停</button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/snake.js' %}"></script>
+{% endblock %}

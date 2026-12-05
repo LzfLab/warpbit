@@ -310,3 +310,7 @@ def vps_news(request):
     for key in ('in_stock', 'out_of_stock', 'presale', 'unknown'):
         counts[key] = sum(1 for plan in plans if plan['status'] == key)
     return render(request, 'blog/vps_news.html', {'plans': plans, 'counts': counts})
+
+
+def snake(request):
+    return render(request, 'blog/snake.html')
