@@ -314,3 +314,7 @@ def vps_news(request):
 
 def snake(request):
     return render(request, 'blog/snake.html')
+
+
+def privacy(request):
+    return render(request, 'blog/privacy.html')
