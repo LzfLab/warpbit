@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}坦克大战 · WarpBit{% endblock %}
+{% block body_class %}page-tank{% endblock %}
+
+{% block content %}
+    <section class="yu-hero tank-hero">
+        <p class="hero-eyebrow">TANK BATTLE</p>
+        <h2 class="yu-title">坦克大战</h2>
+        <p class="yu-desc">驾驶坦克守住阵地，击退一波又一波的敌军。方向键 / WASD 移动，空格 / J 开火，手机可用方向键与中央开火按钮。</p>
+        <span class="yu-status">街机小游戏</span>
+    </section>
+
+    <div class="gomoku-panel tank-panel">
+        <div class="gomoku-head">
+            <div>
+                <h3>防守战</h3>
+                <p class="gomoku-sub">击毁所有敌军坦克即可进入下一波，注意躲避敌方炮弹。</p>
+            </div>
+            <span class="gomoku-status tank-status" id="tank-status" data-state="ready">准备开始</span>
+        </div>
+
+        <div class="snake-hud tank-hud">
+            <div class="snake-score-box">
+                <span>得分</span>
+                <strong id="tank-score">0</strong>
+            </div>
+            <div class="snake-score-box">
+                <span>生命</span>
+                <strong id="tank-lives">3</strong>
+            </div>
+            <div class="snake-score-box">
+                <span>波次</span>
+                <strong id="tank-wave">1</strong>
+            </div>
+        </div>
+
+        <div class="snake-board tank-board">
+            <canvas id="tank-canvas" width="600" height="600" aria-label="坦克大战游戏区域"></canvas>
+            <div class="snake-overlay" id="tank-overlay">
+                <div class="snake-overlay-card">
+                    <h4 id="tank-overlay-title">准备开始</h4>
+                    <p id="tank-overlay-text">方向键 / WASD 移动，空格 / J 开火</p>
+                    <button type="button" id="tank-overlay-btn">开始游戏</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="snake-dpad tank-dpad" aria-label="方向与开火控制">
+            <button type="button" data-dir="up" aria-label="上">↑</button>
+            <button type="button" data-dir="left" aria-label="左">←</button>
+            <button type="button" class="tank-fire" data-fire="1" aria-label="开火">●</button>
+            <button type="button" data-dir="down" aria-label="下">↓</button>
+            <button type="button" data-dir="right" aria-label="右">→</button>
+        </div>
+
+        <div class="gomoku-actions">
+            <button type="button" id="tank-restart">重新开始</button>
+            <button type="button" id="tank-pause">暂停</button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/tank.js' %}"></script>
+{% endblock %}

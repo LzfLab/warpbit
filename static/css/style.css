@@ -1548,6 +1548,40 @@ main {
     grid-row: 2;
 }
 
+/* ---------- Tank battle ---------- */
+.tank-status::before {
+    background: #22c55e;
+    box-shadow: none;
+}
+
+.tank-status[data-state="ready"]::before {
+    background: #94a3b8;
+}
+
+.tank-status[data-state="paused"]::before {
+    background: #f59e0b;
+}
+
+.tank-status[data-state="over"]::before {
+    background: #ef4444;
+}
+
+.snake-dpad .tank-fire {
+    grid-column: 2;
+    grid-row: 2;
+    border-color: rgba(239, 68, 68, 0.4);
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.snake-dpad .tank-fire:hover,
+.snake-dpad .tank-fire:active {
+    border-color: #dc2626;
+    background: #dc2626;
+    color: #ffffff;
+}
+
 /* ---------- Tools ---------- */
 .tools-hero {
     position: relative;

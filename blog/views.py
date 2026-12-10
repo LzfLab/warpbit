@@ -317,6 +317,10 @@ def snake(request):
     return render(request, 'blog/snake.html')
 
 
+def tank(request):
+    return render(request, 'blog/tank.html')
+
+
 def privacy(request):
     return render(request, 'blog/privacy.html')
 
