@@ -24,7 +24,7 @@ class PostAdmin(admin.ModelAdmin):
     list_editable = ('status',)
     list_filter = ('status', 'created_at', 'publish', 'author', 'tags')
     list_select_related = ('author',)
-    search_fields = ('title', 'body')
+    search_fields = ('title', 'title_en', 'body', 'body_en')
     prepopulated_fields = {'slug': ('title',)}
     autocomplete_fields = ('author',)
     filter_horizontal = ('tags',)
@@ -34,8 +34,8 @@ class PostAdmin(admin.ModelAdmin):
     readonly_fields = ('created_at', 'updated_at')
     actions = ('make_published', 'make_draft')
     fieldsets = (
-        (None, {'fields': ('title', 'slug', 'author', 'status')}),
-        ('内容', {'fields': ('body', 'tags')}),
+        (None, {'fields': ('title', 'title_en', 'slug', 'author', 'status')}),
+        ('内容', {'fields': ('body', 'body_en', 'tags')}),
         ('时间', {'fields': ('publish', 'created_at', 'updated_at')}),
     )
 
@@ -61,8 +61,8 @@ class PostAdmin(admin.ModelAdmin):
 
 @admin.register(Tag)
 class TagAdmin(admin.ModelAdmin):
-    list_display = ('name', 'slug', 'post_count')
-    search_fields = ('name', 'slug')
+    list_display = ('name', 'name_en', 'slug', 'post_count')
+    search_fields = ('name', 'name_en', 'slug')
     prepopulated_fields = {'slug': ('name',)}
     list_per_page = 20
 

@@ -1,29 +1,30 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}{{ post.title }} · WarpBit{% endblock %}
+{% block title %}{{ post.localized_title }} · WarpBit{% endblock %}
 {% block body_class %}page-detail{% endblock %}
 
 {% block content %}
     <article class="post-detail">
-        <h2 class="post-title">{{ post.title }}</h2>
+        <h2 class="post-title">{{ post.localized_title }}</h2>
         <div class="post-meta">
-            <span>作者：{{ post.author.username }}</span>
-            <span>发布于：{{ post.publish|date:"Y-m-d H:i" }}</span>
+            <span>{% translate "作者" %}：{{ post.author.username }}</span>
+            <span>{% translate "发布于" %}：{{ post.publish|date:"Y-m-d H:i" }}</span>
         </div>
         {% if post.tags.all %}
             <div class="post-tags">
                 {% for tag in post.tags.all %}
-                    <a class="tag" href="{{ tag.get_absolute_url }}"># {{ tag.name }}</a>
+                    <a class="tag" href="{{ tag.get_absolute_url }}"># {{ tag.localized_name }}</a>
                 {% endfor %}
             </div>
         {% endif %}
         <div class="post-body">
-            {{ post.body|linebreaks }}
+            {{ post.localized_body|linebreaks }}
         </div>
     </article>
 
     <section class="comments" id="comments">
-        <h3 class="comments-title">评论（{{ comments.count }}）</h3>
+        <h3 class="comments-title">{% blocktranslate with count=comments.count %}评论（{{ count }}）{% endblocktranslate %}</h3>
         {% for comment in comments %}
             <div class="comment">
                 <div class="comment-meta">
@@ -33,15 +34,15 @@
                 <div class="comment-body">{{ comment.body|linebreaks }}</div>
             </div>
         {% empty %}
-            <p class="empty">还没有评论，来抢沙发吧。</p>
+            <p class="empty">{% translate "还没有评论，来抢沙发吧。" %}</p>
         {% endfor %}
 
         <form class="comment-form" method="post">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit">发表评论</button>
+            <button type="submit">{% translate "发表评论" %}</button>
         </form>
     </section>
 
-    <p class="back-link"><a href="{% url 'blog:post_list' %}">&larr; 返回列表</a></p>
+    <p class="back-link"><a href="{% url 'blog:post_list' %}">&larr; {% translate "返回列表" %}</a></p>
 {% endblock %}

@@ -166,6 +166,37 @@ pre {
     background: var(--accent);
 }
 
+.lang-switch {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 999px;
+    background: #f1f2f8;
+}
+
+.lang-switch .lang-btn {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lang-switch .lang-btn:hover {
+    color: var(--accent);
+}
+
+.lang-switch .lang-btn.is-active {
+    background: var(--surface);
+    color: var(--accent-strong);
+    box-shadow: var(--shadow-sm);
+}
+
 .auth-menu {
     display: inline-flex;
     align-items: center;
@@ -1566,20 +1597,44 @@ main {
     background: #ef4444;
 }
 
-.snake-dpad .tank-fire {
-    grid-column: 2;
-    grid-row: 2;
-    border-color: rgba(239, 68, 68, 0.4);
-    background: #ef4444;
-    color: #ffffff;
-    font-size: 1rem;
+.tank-controls {
+    display: none;
 }
 
-.snake-dpad .tank-fire:hover,
-.snake-dpad .tank-fire:active {
-    border-color: #dc2626;
-    background: #dc2626;
+.tank-controls .snake-dpad {
+    display: grid;
+    margin: 0;
+}
+
+.tank-controls .snake-dpad button {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.tank-fire-btn {
+    flex: none;
+    width: 92px;
+    height: 92px;
+    border: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f87171, #ef4444 55%, #b91c1c);
     color: #ffffff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35), inset 0 -4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.08s ease, box-shadow 0.15s ease;
+}
+
+.tank-fire-btn:active {
+    transform: scale(0.94);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4), inset 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 /* ---------- Tools ---------- */
@@ -2485,6 +2540,14 @@ main {
         display: grid;
     }
 
+    .tank-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
+        margin-top: 18px;
+    }
+
     .vps-hero {
         padding: 32px 22px;
     }
@@ -2628,6 +2691,16 @@ main {
         grid-template-columns: repeat(3, 46px);
         grid-template-rows: repeat(3, 46px);
         gap: 6px;
+    }
+
+    .tank-controls {
+        gap: 20px;
+    }
+
+    .tank-fire-btn {
+        width: 78px;
+        height: 78px;
+        font-size: 0.9rem;
     }
 
     .snake-score-box {

@@ -4,6 +4,16 @@
     const canvas = document.getElementById('snake-canvas');
     if (!canvas) return;
 
+    const I18N = window.WARPBIT_I18N || {};
+    function t(key, fallback) {
+        return I18N[key] || fallback;
+    }
+    function fmt(pattern, values) {
+        return String(pattern).replace(/\{(\w+)\}/g, function (_, key) {
+            return values[key] !== undefined ? values[key] : '';
+        });
+    }
+
     const ctx = canvas.getContext('2d');
     const CELLS = 20;
     const SPEED_START = 150;
@@ -131,9 +141,9 @@
         resetState();
         state = 'running';
         overlay.hidden = true;
-        pauseBtn.textContent = '暂停';
+        pauseBtn.textContent = t('pause', '暂停');
         pauseBtn.disabled = false;
-        setStatus('进行中', 'running');
+        setStatus(t('running', '进行中'), 'running');
         draw();
         schedule();
     }
@@ -146,10 +156,10 @@
             saveBest();
         }
         updateHud();
-        pauseBtn.textContent = '暂停';
+        pauseBtn.textContent = t('pause', '暂停');
         pauseBtn.disabled = true;
-        setStatus('游戏结束', 'over');
-        showOverlay('游戏结束', '本局得分 ' + score + ' · 最高分 ' + best, '再来一局');
+        setStatus(t('gameOver', '游戏结束'), 'over');
+        showOverlay(t('gameOver', '游戏结束'), fmt(t('snakeOver', '本局得分 {score} · 最高分 {best}'), {score: score, best: best}), t('playAgain', '再来一局'));
         draw();
     }
 
@@ -157,14 +167,14 @@
         if (state === 'running') {
             clearTimer();
             state = 'paused';
-            pauseBtn.textContent = '继续';
-            setStatus('已暂停', 'paused');
-            showOverlay('已暂停', '点击继续或按空格恢复游戏', '继续');
+            pauseBtn.textContent = t('resume', '继续');
+            setStatus(t('paused', '已暂停'), 'paused');
+            showOverlay(t('paused', '已暂停'), t('pausedHint', '点击继续或按空格恢复游戏'), t('resume', '继续'));
         } else if (state === 'paused') {
             state = 'running';
             overlay.hidden = true;
-            pauseBtn.textContent = '暂停';
-            setStatus('进行中', 'running');
+            pauseBtn.textContent = t('pause', '暂停');
+            setStatus(t('running', '进行中'), 'running');
             schedule();
         }
     }
@@ -433,7 +443,7 @@
 
     resetState();
     state = 'ready';
-    setStatus('准备开始', 'ready');
+    setStatus(t('ready', '准备开始'), 'ready');
     pauseBtn.disabled = false;
     layout();
 })();

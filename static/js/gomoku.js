@@ -4,6 +4,11 @@
     const canvas = document.getElementById('gomoku-canvas');
     if (!canvas) return;
 
+    const I18N = window.WARPBIT_I18N || {};
+    function t(key, fallback) {
+        return I18N[key] || fallback;
+    }
+
     const ctx = canvas.getContext('2d');
     const SIZE = 15;
     const EMPTY = 0;
@@ -327,25 +332,25 @@
         const aiMode = mode === 'ai';
 
         if (winner === 3) {
-            statusEl.textContent = '平局，再来一局？';
+            statusEl.textContent = t('draw', '平局，再来一局？');
             statusEl.dataset.turn = 'draw';
         } else if (winner) {
             if (aiMode) {
-                statusEl.textContent = winner === HUMAN ? '你获胜！' : 'AI 获胜！';
+                statusEl.textContent = winner === HUMAN ? t('youWin', '你获胜！') : t('aiWin', 'AI 获胜！');
             } else {
-                statusEl.textContent = (winner === BLACK ? '黑棋' : '白棋') + '获胜！';
+                statusEl.textContent = (winner === BLACK ? t('black', '黑棋') : t('white', '白棋')) + t('winSuffix', '获胜！');
             }
             statusEl.dataset.turn = 'win';
         } else if (aiMode) {
             if (current === HUMAN && !thinking) {
-                statusEl.textContent = '你的回合';
+                statusEl.textContent = t('yourTurn', '你的回合');
                 statusEl.dataset.turn = 'black';
             } else {
-                statusEl.textContent = 'AI 思考中…';
+                statusEl.textContent = t('aiThinking', 'AI 思考中…');
                 statusEl.dataset.turn = 'white';
             }
         } else {
-            statusEl.textContent = current === BLACK ? '黑棋回合' : '白棋回合';
+            statusEl.textContent = current === BLACK ? t('blackTurn', '黑棋回合') : t('whiteTurn', '白棋回合');
             statusEl.dataset.turn = current === BLACK ? 'black' : 'white';
         }
 

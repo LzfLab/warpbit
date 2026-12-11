@@ -1,6 +1,11 @@
 (function () {
     'use strict';
 
+    var I18N = window.WARPBIT_I18N || {};
+    function t(key, fallback) {
+        return I18N[key] || fallback;
+    }
+
     function show(output, text, isError) {
         output.textContent = text;
         output.classList.toggle('is-error', Boolean(isError));
@@ -32,31 +37,31 @@
             if (action === 'now') {
                 var now = new Date();
                 tsInput.value = formatDate(now);
-                show(tsOutput, '秒：' + Math.floor(now.getTime() / 1000) + '\n毫秒：' + now.getTime());
+                show(tsOutput, t('seconds', '秒：') + Math.floor(now.getTime() / 1000) + '\n' + t('millis', '毫秒：') + now.getTime());
                 return;
             }
 
             if (action === 'to-date') {
                 if (!/^\d{10}$|^\d{13}$/.test(value)) {
-                    show(tsOutput, '请输入 10 位（秒）或 13 位（毫秒）时间戳。', true);
+                    show(tsOutput, t('enterTs', '请输入 10 位（秒）或 13 位（毫秒）时间戳。'), true);
                     return;
                 }
                 var stamp = Number(value);
                 var date = new Date(value.length === 10 ? stamp * 1000 : stamp);
                 if (Number.isNaN(date.getTime())) {
-                    show(tsOutput, '时间戳无效。', true);
+                    show(tsOutput, t('invalidTs', '时间戳无效。'), true);
                     return;
                 }
-                show(tsOutput, '本地时间：' + formatDate(date) + '\nISO：' + date.toISOString());
+                show(tsOutput, t('localTime', '本地时间：') + formatDate(date) + '\n' + t('iso', 'ISO：') + date.toISOString());
                 return;
             }
 
             var parsed = new Date(value);
             if (!value || Number.isNaN(parsed.getTime())) {
-                show(tsOutput, '请输入有效的日期时间，例如 2026-11-22 22:00:00。', true);
+                show(tsOutput, t('enterDate', '请输入有效的日期时间，例如 2026-11-22 22:00:00。'), true);
                 return;
             }
-            show(tsOutput, '秒：' + Math.floor(parsed.getTime() / 1000) + '\n毫秒：' + parsed.getTime());
+            show(tsOutput, t('seconds', '秒：') + Math.floor(parsed.getTime() / 1000) + '\n' + t('millis', '毫秒：') + parsed.getTime());
         });
     });
 
@@ -72,14 +77,14 @@
                 return;
             }
             if (!jsonInput.value.trim()) {
-                show(jsonOutput, '请先输入 JSON 内容。', true);
+                show(jsonOutput, t('enterJson', '请先输入 JSON 内容。'), true);
                 return;
             }
             try {
                 var parsed = JSON.parse(jsonInput.value);
                 show(jsonOutput, JSON.stringify(parsed, null, action === 'format' ? 2 : 0));
             } catch (error) {
-                show(jsonOutput, 'JSON 解析失败：' + error.message, true);
+                show(jsonOutput, t('jsonFail', 'JSON 解析失败：') + error.message, true);
             }
         });
     });
@@ -96,7 +101,7 @@
                 return;
             }
             if (!b64Input.value) {
-                show(b64Output, '请先输入内容。', true);
+                show(b64Output, t('enterContent', '请先输入内容。'), true);
                 return;
             }
             try {
@@ -114,7 +119,7 @@
                     show(b64Output, new TextDecoder().decode(raw));
                 }
             } catch (error) {
-                show(b64Output, '处理失败，请检查输入内容。', true);
+                show(b64Output, t('processFail', '处理失败，请检查输入内容。'), true);
             }
         });
     });

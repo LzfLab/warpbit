@@ -1,14 +1,15 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}AI资讯 · WarpBit{% endblock %}
+{% block title %}{% translate "AI 资讯" %} · WarpBit{% endblock %}
 {% block body_class %}page-ai{% endblock %}
 
 {% block content %}
     <section class="tools-hero ai-hero">
         <p class="hero-eyebrow">AI RADAR</p>
-        <h2 class="tools-title">AI 资讯</h2>
-        <p class="tools-desc">精选值得长期关注的 AI 官方博客、科技媒体与研究来源，一站直达。</p>
-        <span class="tools-status">持续更新</span>
+        <h2 class="tools-title">{% translate "AI 资讯" %}</h2>
+        <p class="tools-desc">{% translate "精选值得长期关注的 AI 官方博客、科技媒体与研究来源，一站直达。" %}</p>
+        <span class="tools-status">{% translate "持续更新" %}</span>
     </section>
 
     {% for group in groups %}

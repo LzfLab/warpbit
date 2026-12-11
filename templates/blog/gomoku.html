@@ -1,35 +1,35 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}五子棋 · WarpBit{% endblock %}
+{% block title %}{% translate "五子棋" %} · WarpBit{% endblock %}
 {% block body_class %}page-gomoku{% endblock %}
 
 {% block content %}
     <section class="yu-hero gomoku-hero">
         <p class="hero-eyebrow">GOMOKU</p>
-        <h2 class="yu-title">五子棋</h2>
-        <p class="yu-desc">人机对战或本地双人对弈，执黑先行，先连成五子者获胜。</p>
-        <span class="yu-status">在线对弈</span>
+        <h2 class="yu-title">{% translate "五子棋" %}</h2>
+        <p class="yu-desc">{% translate "人机对战或本地双人对弈，执黑先行，先连成五子者获胜。" %}</p>
+        <span class="yu-status">{% translate "在线对弈" %}</span>
     </section>
 
     <div class="gomoku-panel">
         <div class="gomoku-head">
             <div>
-                <h3>对局</h3>
-                <p class="gomoku-sub">点击棋盘交叉点落子，支持悔棋与重新开始。</p>
+                <h3>{% translate "对局" %}</h3>
+                <p class="gomoku-sub">{% translate "点击棋盘交叉点落子，支持悔棋与重新开始。" %}</p>
             </div>
-            <span class="gomoku-status" id="gomoku-status" data-turn="black">你的回合</span>
+            <span class="gomoku-status" id="gomoku-status" data-turn="black">{% translate "你的回合" %}</span>
         </div>
-        <div class="gomoku-modes" role="group" aria-label="对战模式">
-            <button type="button" class="is-active" data-mode="ai">人机对战</button>
-            <button type="button" data-mode="pvp">双人对战</button>
+        <div class="gomoku-modes" role="group" aria-label="{% translate '对战模式' %}">
+            <button type="button" class="is-active" data-mode="ai">{% translate "人机对战" %}</button>
+            <button type="button" data-mode="pvp">{% translate "双人对战" %}</button>
         </div>
         <div class="gomoku-board">
-            <canvas id="gomoku-canvas" width="560" height="560" aria-label="五子棋棋盘"></canvas>
+            <canvas id="gomoku-canvas" width="560" height="560" aria-label="{% translate '五子棋棋盘' %}"></canvas>
         </div>
         <div class="gomoku-actions">
-            <button type="button" id="gomoku-restart">重新开始</button>
-            <button type="button" id="gomoku-undo" disabled>悔棋</button>
+            <button type="button" id="gomoku-restart">{% translate "重新开始" %}</button>
+            <button type="button" id="gomoku-undo" disabled>{% translate "悔棋" %}</button>
         </div>
     </div>
 {% endblock %}

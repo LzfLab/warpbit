@@ -1,13 +1,14 @@
-{% load static %}
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html lang="zh-hans">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}WarpBit{% endblock %}</title>
     <link rel="alternate" type="application/rss+xml" title="WarpBit RSS" href="{% url 'blog:post_feed' %}">
     <link rel="alternate" type="application/atom+xml" title="WarpBit Atom" href="{% url 'blog:post_feed_atom' %}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261210a">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261212a">
     <meta name="google-adsense-account" content="ca-pub-7311674354568913">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7311674354568913"
             crossorigin="anonymous"></script>
@@ -22,21 +23,28 @@
 
             <div class="header-right">
                 <nav class="nav-links">
-                    <a href="{% url 'blog:post_list' %}" {% if request.resolver_match.url_name == 'post_list' or request.resolver_match.url_name == 'post_list_by_tag' %}class="is-active"{% endif %}>首页</a>
-                    <a href="{% url 'blog:ai_news' %}" {% if request.resolver_match.url_name == 'ai_news' %}class="is-active"{% endif %}>AI资讯</a>
-                    <a href="{% url 'blog:vps_news' %}" {% if request.resolver_match.url_name == 'vps_news' %}class="is-active"{% endif %}>VPS资讯</a>
-                    <a href="{% url 'blog:yugioh' %}" {% if request.resolver_match.url_name == 'yugioh' %}class="is-active"{% endif %}>游戏王</a>
-                    <a href="{% url 'blog:tools' %}" {% if request.resolver_match.url_name == 'tools' %}class="is-active"{% endif %}>工具</a>
-                    <a href="{% url 'blog:subscribe' %}" {% if request.resolver_match.url_name == 'subscribe' %}class="is-active"{% endif %}>订阅</a>
+                    <a href="{% url 'blog:post_list' %}" {% if request.resolver_match.url_name == 'post_list' or request.resolver_match.url_name == 'post_list_by_tag' %}class="is-active"{% endif %}>{% translate "首页" %}</a>
+                    <a href="{% url 'blog:ai_news' %}" {% if request.resolver_match.url_name == 'ai_news' %}class="is-active"{% endif %}>{% translate "AI 资讯" %}</a>
+                    <a href="{% url 'blog:vps_news' %}" {% if request.resolver_match.url_name == 'vps_news' %}class="is-active"{% endif %}>{% translate "VPS 资讯" %}</a>
+                    <a href="{% url 'blog:yugioh' %}" {% if request.resolver_match.url_name == 'yugioh' %}class="is-active"{% endif %}>{% translate "游戏王" %}</a>
+                    <a href="{% url 'blog:tools' %}" {% if request.resolver_match.url_name == 'tools' %}class="is-active"{% endif %}>{% translate "工具" %}</a>
+                    <a href="{% url 'blog:subscribe' %}" {% if request.resolver_match.url_name == 'subscribe' %}class="is-active"{% endif %}>{% translate "订阅" %}</a>
                 </nav>
+
+                <form class="lang-switch" action="{% url 'set_language' %}" method="post" aria-label="{% translate '语言' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" name="language" value="zh-hans" class="lang-btn{% if LANGUAGE_CODE == 'zh-hans' %} is-active{% endif %}">{% translate "中文" %}</button>
+                    <button type="submit" name="language" value="en" class="lang-btn{% if LANGUAGE_CODE == 'en' %} is-active{% endif %}">EN</button>
+                </form>
 
                 <form class="search-form" action="{% url 'blog:post_list' %}" method="get">
                     <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                         <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
                         <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
                     </svg>
-                    <input type="search" name="q" placeholder="搜索文章…" aria-label="搜索" value="{{ request.GET.q|default:'' }}">
-                    <button type="submit">搜索</button>
+                    <input type="search" name="q" placeholder="{% translate '搜索文章…' %}" aria-label="{% translate '搜索' %}" value="{{ request.GET.q|default:'' }}">
+                    <button type="submit">{% translate "搜索" %}</button>
                 </form>
 
                 <div class="auth-menu">
@@ -48,18 +56,18 @@
                             </span>
                             <form class="logout-form" method="post" action="{% url 'logout' %}">
                                 {% csrf_token %}
-                                <button type="submit" class="logout-btn" aria-label="退出登录">
+                                <button type="submit" class="logout-btn" aria-label="{% translate '退出登录' %}">
                                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                                         <polyline points="16 17 21 12 16 7"></polyline>
                                         <line x1="21" y1="12" x2="9" y2="12"></line>
                                     </svg>
-                                    退出
+                                    {% translate "退出" %}
                                 </button>
                             </form>
                         </div>
                     {% else %}
-                        <a class="login-link" href="/admin/login/">登录</a>
+                        <a class="login-link" href="/admin/login/">{% translate "登录" %}</a>
                     {% endif %}
                 </div>
             </div>
@@ -76,15 +84,91 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <p class="footer-brand">WarpBit</p>
-            <p class="footer-note">&copy; 2026 · 基于 Django 构建 · 用文字记录思考</p>
+            <p class="footer-note">&copy; 2026 · {% translate "基于 Django 构建 · 用文字记录思考" %}</p>
             <div class="footer-links">
-                <a href="{% url 'blog:post_list' %}">首页</a>
-                <a href="{% url 'blog:post_archive' %}">归档</a>
-                <a href="{% url 'blog:subscribe' %}">订阅</a>
-                <a href="{% url 'blog:privacy' %}">Privacy Policy</a>
+                <a href="{% url 'blog:post_list' %}">{% translate "首页" %}</a>
+                <a href="{% url 'blog:post_archive' %}">{% translate "归档" %}</a>
+                <a href="{% url 'blog:subscribe' %}">{% translate "订阅" %}</a>
+                <a href="{% url 'blog:privacy' %}">{% translate "Privacy Policy" %}</a>
             </div>
         </div>
     </footer>
+    {% translate "暂停" as i18n_pause %}
+    {% translate "继续" as i18n_resume %}
+    {% translate "进行中" as i18n_running %}
+    {% translate "游戏结束" as i18n_game_over %}
+    {% translate "已暂停" as i18n_paused %}
+    {% translate "点击继续或按空格恢复游戏" as i18n_paused_hint %}
+    {% translate "再来一局" as i18n_play_again %}
+    {% translate "准备开始" as i18n_ready %}
+    {% translate "本局得分 {score} · 最高分 {best}" as i18n_snake_over %}
+    {% translate "剩余 {n} 条生命" as i18n_lives_left %}
+    {% translate "第 {wave} 波来袭" as i18n_wave_incoming %}
+    {% translate "第 1 波来袭" as i18n_first_wave %}
+    {% translate "本局得分 {score} · 抵达第 {wave} 波" as i18n_tank_over %}
+    {% translate "平局，再来一局？" as i18n_draw %}
+    {% translate "你获胜！" as i18n_you_win %}
+    {% translate "AI 获胜！" as i18n_ai_win %}
+    {% translate "黑棋" as i18n_black %}
+    {% translate "白棋" as i18n_white %}
+    {% translate "获胜！" as i18n_win_suffix %}
+    {% translate "你的回合" as i18n_your_turn %}
+    {% translate "AI 思考中…" as i18n_ai_thinking %}
+    {% translate "黑棋回合" as i18n_black_turn %}
+    {% translate "白棋回合" as i18n_white_turn %}
+    {% translate "秒：" as i18n_seconds %}
+    {% translate "毫秒：" as i18n_millis %}
+    {% translate "请输入 10 位（秒）或 13 位（毫秒）时间戳。" as i18n_enter_ts %}
+    {% translate "时间戳无效。" as i18n_invalid_ts %}
+    {% translate "本地时间：" as i18n_local_time %}
+    {% translate "ISO：" as i18n_iso %}
+    {% translate "请输入有效的日期时间，例如 2026-11-22 22:00:00。" as i18n_enter_date %}
+    {% translate "请先输入 JSON 内容。" as i18n_enter_json %}
+    {% translate "JSON 解析失败：" as i18n_json_fail %}
+    {% translate "请先输入内容。" as i18n_enter_content %}
+    {% translate "处理失败，请检查输入内容。" as i18n_process_fail %}
+    {% translate "链接已复制" as i18n_copied %}
+    {% translate "复制失败，请手动选择" as i18n_copy_fail %}
+    <script>
+        window.WARPBIT_I18N = {
+            pause: "{{ i18n_pause|escapejs }}",
+            resume: "{{ i18n_resume|escapejs }}",
+            running: "{{ i18n_running|escapejs }}",
+            gameOver: "{{ i18n_game_over|escapejs }}",
+            paused: "{{ i18n_paused|escapejs }}",
+            pausedHint: "{{ i18n_paused_hint|escapejs }}",
+            playAgain: "{{ i18n_play_again|escapejs }}",
+            ready: "{{ i18n_ready|escapejs }}",
+            snakeOver: "{{ i18n_snake_over|escapejs }}",
+            livesLeft: "{{ i18n_lives_left|escapejs }}",
+            waveIncoming: "{{ i18n_wave_incoming|escapejs }}",
+            firstWave: "{{ i18n_first_wave|escapejs }}",
+            tankOver: "{{ i18n_tank_over|escapejs }}",
+            draw: "{{ i18n_draw|escapejs }}",
+            youWin: "{{ i18n_you_win|escapejs }}",
+            aiWin: "{{ i18n_ai_win|escapejs }}",
+            black: "{{ i18n_black|escapejs }}",
+            white: "{{ i18n_white|escapejs }}",
+            winSuffix: "{{ i18n_win_suffix|escapejs }}",
+            yourTurn: "{{ i18n_your_turn|escapejs }}",
+            aiThinking: "{{ i18n_ai_thinking|escapejs }}",
+            blackTurn: "{{ i18n_black_turn|escapejs }}",
+            whiteTurn: "{{ i18n_white_turn|escapejs }}",
+            seconds: "{{ i18n_seconds|escapejs }}",
+            millis: "{{ i18n_millis|escapejs }}",
+            enterTs: "{{ i18n_enter_ts|escapejs }}",
+            invalidTs: "{{ i18n_invalid_ts|escapejs }}",
+            localTime: "{{ i18n_local_time|escapejs }}",
+            iso: "{{ i18n_iso|escapejs }}",
+            enterDate: "{{ i18n_enter_date|escapejs }}",
+            enterJson: "{{ i18n_enter_json|escapejs }}",
+            jsonFail: "{{ i18n_json_fail|escapejs }}",
+            enterContent: "{{ i18n_enter_content|escapejs }}",
+            processFail: "{{ i18n_process_fail|escapejs }}",
+            copied: "{{ i18n_copied|escapejs }}",
+            copyFail: "{{ i18n_copy_fail|escapejs }}"
+        };
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

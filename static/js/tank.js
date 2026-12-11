@@ -4,6 +4,16 @@
     const canvas = document.getElementById('tank-canvas');
     if (!canvas) return;
 
+    const I18N = window.WARPBIT_I18N || {};
+    function t(key, fallback) {
+        return I18N[key] || fallback;
+    }
+    function fmt(pattern, values) {
+        return String(pattern).replace(/\{(\w+)\}/g, function (_, key) {
+            return values[key] !== undefined ? values[key] : '';
+        });
+    }
+
     const ctx = canvas.getContext('2d');
 
     const GRID = 15;
@@ -54,7 +64,7 @@
     const overlayBtn = document.getElementById('tank-overlay-btn');
     const restartBtn = document.getElementById('tank-restart');
     const pauseBtn = document.getElementById('tank-pause');
-    const dpadButtons = Array.prototype.slice.call(document.querySelectorAll('.tank-dpad button'));
+    const dpadButtons = Array.prototype.slice.call(document.querySelectorAll('.tank-controls button'));
 
     const keys = { up: false, down: false, left: false, right: false, fire: false };
 
@@ -303,7 +313,7 @@
             gameOver();
         } else {
             respawnPlayer();
-            setStatus('剩余 ' + lives + ' 条生命', 'running');
+            setStatus(fmt(t('livesLeft', '剩余 {n} 条生命'), {n: lives}), 'running');
         }
     }
 
@@ -514,7 +524,7 @@
             }
             wave += 1;
             startWave();
-            setStatus('第 ' + wave + ' 波来袭', 'running');
+            setStatus(fmt(t('waveIncoming', '第 {wave} 波来袭'), {wave: wave}), 'running');
             updateHud();
             return;
         }
@@ -815,9 +825,9 @@
 
         state = 'running';
         hideOverlay();
-        pauseBtn.textContent = '暂停';
+        pauseBtn.textContent = t('pause', '暂停');
         pauseBtn.disabled = false;
-        setStatus('第 1 波来袭', 'running');
+        setStatus(t('firstWave', '第 1 波来袭'), 'running');
 
         lastTime = 0;
         rafId = window.requestAnimationFrame(loop);
@@ -833,25 +843,25 @@
         if (player) {
             spawnParticles(player.x, player.y, '#38bdf8', 24);
         }
-        pauseBtn.textContent = '暂停';
+        pauseBtn.textContent = t('pause', '暂停');
         pauseBtn.disabled = true;
-        setStatus('游戏结束', 'over');
+        setStatus(t('gameOver', '游戏结束'), 'over');
         draw();
-        showOverlay('游戏结束', '本局得分 ' + score + ' · 抵达第 ' + wave + ' 波', '再来一局');
+        showOverlay(t('gameOver', '游戏结束'), fmt(t('tankOver', '本局得分 {score} · 抵达第 {wave} 波'), {score: score, wave: wave}), t('playAgain', '再来一局'));
     }
 
     function togglePause() {
         if (state === 'running') {
             clearLoop();
             state = 'paused';
-            pauseBtn.textContent = '继续';
-            setStatus('已暂停', 'paused');
-            showOverlay('已暂停', '点击继续或按空格恢复游戏', '继续');
+            pauseBtn.textContent = t('resume', '继续');
+            setStatus(t('paused', '已暂停'), 'paused');
+            showOverlay(t('paused', '已暂停'), t('pausedHint', '点击继续或按空格恢复游戏'), t('resume', '继续'));
         } else if (state === 'paused') {
             state = 'running';
             hideOverlay();
-            pauseBtn.textContent = '暂停';
-            setStatus('第 ' + wave + ' 波来袭', 'running');
+            pauseBtn.textContent = t('pause', '暂停');
+            setStatus(fmt(t('waveIncoming', '第 {wave} 波来袭'), {wave: wave}), 'running');
             lastTime = 0;
             rafId = window.requestAnimationFrame(loop);
         }
@@ -969,6 +979,6 @@
     updateHud();
     state = 'ready';
     pauseBtn.disabled = false;
-    setStatus('准备开始', 'ready');
+    setStatus(t('ready', '准备开始'), 'ready');
     layout();
 })();

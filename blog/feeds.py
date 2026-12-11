@@ -1,6 +1,7 @@
 from django.contrib.syndication.views import Feed
 from django.urls import reverse
 from django.utils.feedgenerator import Atom1Feed
+from django.utils.translation import gettext_lazy as _
 
 from .models import Post
 
@@ -8,16 +9,16 @@ from .models import Post
 class LatestPostsFeed(Feed):
     title = 'WarpBit'
     link = '/'
-    description = '最新发布的文章'
+    description = _('最新发布的文章')
 
     def items(self):
         return Post.objects.filter(status='published')[:10]
 
     def item_title(self, item):
-        return item.title
+        return item.localized_title
 
     def item_description(self, item):
-        return item.body[:200]
+        return item.localized_body[:200]
 
     def item_author_name(self, item):
         return item.author.get_full_name() or item.author.username

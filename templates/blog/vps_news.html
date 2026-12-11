@@ -1,44 +1,45 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}VPS资讯 · WarpBit{% endblock %}
+{% block title %}{% translate "VPS 资讯" %} · WarpBit{% endblock %}
 {% block body_class %}page-vps{% endblock %}
 
 {% block content %}
     <section class="vps-hero">
         <p class="hero-eyebrow">VPS RADAR</p>
-        <h2 class="vps-title">VPS 资讯</h2>
-        <p class="vps-desc">汇总热门 VPS 商家与套餐信息，追踪库存与补货动态，帮你在补货时第一时间发现好价。</p>
+        <h2 class="vps-title">{% translate "VPS 资讯" %}</h2>
+        <p class="vps-desc">{% translate "汇总热门 VPS 商家与套餐信息，追踪库存与补货动态，帮你在补货时第一时间发现好价。" %}</p>
         <div class="vps-meta">
-            <span class="vps-chip">库存参考</span>
-            <span class="vps-chip">手动整理</span>
-            <span class="vps-chip">以官网为准</span>
+            <span class="vps-chip">{% translate "库存参考" %}</span>
+            <span class="vps-chip">{% translate "手动整理" %}</span>
+            <span class="vps-chip">{% translate "以官网为准" %}</span>
         </div>
         <div class="vps-stats">
-            <div class="vps-stat"><strong>{{ counts.all }}</strong><span>收录套餐</span></div>
-            <div class="vps-stat"><strong>{{ counts.in_stock }}</strong><span>有货</span></div>
-            <div class="vps-stat"><strong>{{ counts.out_of_stock }}</strong><span>缺货</span></div>
-            <div class="vps-stat"><strong>{{ counts.presale }}</strong><span>需申请</span></div>
+            <div class="vps-stat"><strong>{{ counts.all }}</strong><span>{% translate "收录套餐" %}</span></div>
+            <div class="vps-stat"><strong>{{ counts.in_stock }}</strong><span>{% translate "有货" %}</span></div>
+            <div class="vps-stat"><strong>{{ counts.out_of_stock }}</strong><span>{% translate "缺货" %}</span></div>
+            <div class="vps-stat"><strong>{{ counts.presale }}</strong><span>{% translate "需申请" %}</span></div>
         </div>
     </section>
 
     <div class="vps-toolbar">
-        <div class="vps-filters" role="group" aria-label="按库存状态筛选">
-            <button type="button" class="vps-filter is-active" data-filter="all">全部 <span>{{ counts.all }}</span></button>
-            <button type="button" class="vps-filter" data-filter="in_stock">有货 <span>{{ counts.in_stock }}</span></button>
-            <button type="button" class="vps-filter" data-filter="out_of_stock">缺货 <span>{{ counts.out_of_stock }}</span></button>
-            <button type="button" class="vps-filter" data-filter="presale">需申请 <span>{{ counts.presale }}</span></button>
-            <button type="button" class="vps-filter" data-filter="unknown">待确认 <span>{{ counts.unknown }}</span></button>
+        <div class="vps-filters" role="group" aria-label="{% translate '按库存状态筛选' %}">
+            <button type="button" class="vps-filter is-active" data-filter="all">{% translate "全部" %} <span>{{ counts.all }}</span></button>
+            <button type="button" class="vps-filter" data-filter="in_stock">{% translate "有货" %} <span>{{ counts.in_stock }}</span></button>
+            <button type="button" class="vps-filter" data-filter="out_of_stock">{% translate "缺货" %} <span>{{ counts.out_of_stock }}</span></button>
+            <button type="button" class="vps-filter" data-filter="presale">{% translate "需申请" %} <span>{{ counts.presale }}</span></button>
+            <button type="button" class="vps-filter" data-filter="unknown">{% translate "待确认" %} <span>{{ counts.unknown }}</span></button>
         </div>
-        <input type="search" id="vps-search" class="vps-search" placeholder="搜索商家 / 套餐 / 地区…" aria-label="搜索 VPS 套餐">
+        <input type="search" id="vps-search" class="vps-search" placeholder="{% translate '搜索商家 / 套餐 / 地区…' %}" aria-label="{% translate '搜索 VPS 套餐' %}">
     </div>
 
     <div class="vps-table">
         <div class="vps-row vps-row-head">
-            <span>商家 / 套餐</span>
-            <span>配置</span>
-            <span>价格</span>
-            <span>状态</span>
-            <span>操作</span>
+            <span>{% translate "商家 / 套餐" %}</span>
+            <span>{% translate "配置" %}</span>
+            <span>{% translate "价格" %}</span>
+            <span>{% translate "状态" %}</span>
+            <span>{% translate "操作" %}</span>
         </div>
         {% for plan in plans %}
             <div class="vps-row" data-status="{{ plan.status }}" data-search="{{ plan.provider }} {{ plan.plan }} {{ plan.region }} {{ plan.specs }}">
@@ -53,14 +54,14 @@
                     <span class="vps-status {% if plan.status == 'in_stock' %}is-in{% elif plan.status == 'out_of_stock' %}is-out{% elif plan.status == 'presale' %}is-presale{% else %}is-unknown{% endif %}">{{ plan.status_label }}</span>
                 </div>
                 <div class="vps-cell vps-cell-action">
-                    <a class="vps-buy" href="{{ plan.url }}" target="_blank" rel="noopener noreferrer">查看</a>
+                    <a class="vps-buy" href="{{ plan.url }}" target="_blank" rel="noopener noreferrer">{% translate "查看" %}</a>
                 </div>
             </div>
         {% endfor %}
-        <p class="vps-empty" id="vps-empty" hidden>没有匹配的套餐，换个关键词或筛选条件试试。</p>
+        <p class="vps-empty" id="vps-empty" hidden>{% translate "没有匹配的套餐，换个关键词或筛选条件试试。" %}</p>
     </div>
 
-    <p class="vps-note">库存与价格由人工整理，可能滞后或变动，购买前请以服务商官网为准。部分链接可能包含推广参数。</p>
+    <p class="vps-note">{% translate "库存与价格由人工整理，可能滞后或变动，购买前请以服务商官网为准。部分链接可能包含推广参数。" %}</p>
 {% endblock %}
 
 {% block extra_js %}

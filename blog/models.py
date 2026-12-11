@@ -1,10 +1,12 @@
 from django.contrib.auth.models import User
 from django.db import models
 from django.urls import reverse
+from django.utils.translation import get_language
 
 
 class Tag(models.Model):
     name = models.CharField('名称', max_length=50, unique=True)
+    name_en = models.CharField('名称（英文）', max_length=50, blank=True)
     slug = models.SlugField('URL 别名', max_length=50, unique=True, allow_unicode=True)
 
     class Meta:
@@ -13,6 +15,12 @@ class Tag(models.Model):
         verbose_name_plural = '标签'
 
     def __str__(self):
+        return self.name
+
+    @property
+    def localized_name(self):
+        if get_language() == 'en' and self.name_en:
+            return self.name_en
         return self.name
 
     def get_absolute_url(self):
@@ -26,6 +34,7 @@ class Post(models.Model):
     )
 
     title = models.CharField('标题', max_length=200)
+    title_en = models.CharField('标题（英文）', max_length=200, blank=True)
     slug = models.SlugField('URL 别名', max_length=200, unique_for_date='publish')
     author = models.ForeignKey(
         User,
@@ -34,6 +43,7 @@ class Post(models.Model):
         verbose_name='作者',
     )
     body = models.TextField('正文')
+    body_en = models.TextField('正文（英文）', blank=True)
     tags = models.ManyToManyField(
         Tag,
         blank=True,
@@ -52,6 +62,18 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def localized_title(self):
+        if get_language() == 'en' and self.title_en:
+            return self.title_en
+        return self.title
+
+    @property
+    def localized_body(self):
+        if get_language() == 'en' and self.body_en:
+            return self.body_en
+        return self.body
 
     def get_absolute_url(self):
         return reverse(
