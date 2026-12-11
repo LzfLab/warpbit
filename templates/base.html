@@ -8,13 +8,13 @@
     <title>{% block title %}WarpBit{% endblock %}</title>
     <link rel="alternate" type="application/rss+xml" title="WarpBit RSS" href="{% url 'blog:post_feed' %}">
     <link rel="alternate" type="application/atom+xml" title="WarpBit Atom" href="{% url 'blog:post_feed_atom' %}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261212a">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261212b">
     <meta name="google-adsense-account" content="ca-pub-7311674354568913">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7311674354568913"
             crossorigin="anonymous"></script>
 </head>
 <body class="{% block body_class %}page-default{% endblock %}">
-    <header class="site-header">
+    <header class="site-header" id="site-header">
         <div class="container header-inner">
             <a class="brand" href="{% url 'blog:post_list' %}">
                 <span class="brand-mark">W</span>
@@ -22,14 +22,16 @@
             </a>
 
             <div class="header-right">
-                <nav class="nav-links">
-                    <a href="{% url 'blog:post_list' %}" {% if request.resolver_match.url_name == 'post_list' or request.resolver_match.url_name == 'post_list_by_tag' %}class="is-active"{% endif %}>{% translate "首页" %}</a>
-                    <a href="{% url 'blog:ai_news' %}" {% if request.resolver_match.url_name == 'ai_news' %}class="is-active"{% endif %}>{% translate "AI 资讯" %}</a>
-                    <a href="{% url 'blog:vps_news' %}" {% if request.resolver_match.url_name == 'vps_news' %}class="is-active"{% endif %}>{% translate "VPS 资讯" %}</a>
-                    <a href="{% url 'blog:yugioh' %}" {% if request.resolver_match.url_name == 'yugioh' %}class="is-active"{% endif %}>{% translate "游戏王" %}</a>
-                    <a href="{% url 'blog:tools' %}" {% if request.resolver_match.url_name == 'tools' %}class="is-active"{% endif %}>{% translate "工具" %}</a>
-                    <a href="{% url 'blog:subscribe' %}" {% if request.resolver_match.url_name == 'subscribe' %}class="is-active"{% endif %}>{% translate "订阅" %}</a>
-                </nav>
+                <div class="nav-collapse" id="nav-collapse">
+                    <nav class="nav-links">
+                        <a href="{% url 'blog:post_list' %}" {% if request.resolver_match.url_name == 'post_list' or request.resolver_match.url_name == 'post_list_by_tag' %}class="is-active"{% endif %}>{% translate "首页" %}</a>
+                        <a href="{% url 'blog:ai_news' %}" {% if request.resolver_match.url_name == 'ai_news' %}class="is-active"{% endif %}>{% translate "AI 资讯" %}</a>
+                        <a href="{% url 'blog:vps_news' %}" {% if request.resolver_match.url_name == 'vps_news' %}class="is-active"{% endif %}>{% translate "VPS 资讯" %}</a>
+                        <a href="{% url 'blog:yugioh' %}" {% if request.resolver_match.url_name == 'yugioh' %}class="is-active"{% endif %}>{% translate "游戏王" %}</a>
+                        <a href="{% url 'blog:tools' %}" {% if request.resolver_match.url_name == 'tools' %}class="is-active"{% endif %}>{% translate "工具" %}</a>
+                        <a href="{% url 'blog:subscribe' %}" {% if request.resolver_match.url_name == 'subscribe' %}class="is-active"{% endif %}>{% translate "订阅" %}</a>
+                    </nav>
+                </div>
 
                 <form class="lang-switch" action="{% url 'set_language' %}" method="post" aria-label="{% translate '语言' %}">
                     {% csrf_token %}
@@ -70,6 +72,15 @@
                         <a class="login-link" href="/admin/login/">{% translate "登录" %}</a>
                     {% endif %}
                 </div>
+
+                <button class="nav-toggle" type="button"
+                        aria-label="{% translate '菜单' %}"
+                        aria-expanded="false"
+                        aria-controls="nav-collapse">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
     </header>
@@ -169,6 +180,7 @@
             copyFail: "{{ i18n_copy_fail|escapejs }}"
         };
     </script>
+    <script src="{% static 'js/header.js' %}?v=20261212b" defer></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: warpbit\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:04+0800\n"
+"POT-Creation-Date: 2026-12-11 21:39+0800\n"
 "PO-Revision-Date: 2026-12-11 20:04+0800\n"
 "Last-Translator: WarpBit <noreply@lzfagent.top>\n"
 "Language-Team: English\n"
@@ -151,7 +151,7 @@ msgstr "Synced"
 msgid "AI 技术与产业报道。"
 msgstr "AI technology and industry reporting."
 
-#: blog/views.py:53 blog/views.py:54 templates/base.html:37
+#: blog/views.py:53 blog/views.py:54 templates/base.html:39
 msgid "中文"
 msgstr "Chinese"
 
@@ -324,225 +324,231 @@ msgstr "Tencent Cloud International"
 msgid "以官网为准"
 msgstr "See official site"
 
-#: templates/base.html:26 templates/base.html:89
+#: templates/base.html:27 templates/base.html:100
 msgid "首页"
 msgstr "Home"
 
-#: templates/base.html:27 templates/blog/ai_news.html:4
+#: templates/base.html:28 templates/blog/ai_news.html:4
 #: templates/blog/ai_news.html:10
 msgid "AI 资讯"
 msgstr "AI News"
 
-#: templates/base.html:28 templates/blog/vps_news.html:4
+#: templates/base.html:29 templates/blog/vps_news.html:4
 #: templates/blog/vps_news.html:10
 msgid "VPS 资讯"
 msgstr "VPS Deals"
 
-#: templates/base.html:29 templates/blog/yugioh.html:4
+#: templates/base.html:30 templates/blog/yugioh.html:4
 #: templates/blog/yugioh.html:10
 msgid "游戏王"
 msgstr "Yu-Gi-Oh!"
 
-#: templates/base.html:30 templates/blog/tools.html:4
+#: templates/base.html:31 templates/blog/tools.html:4
 #: templates/blog/tools.html:10
 msgid "工具"
 msgstr "Tools"
 
-#: templates/base.html:31 templates/base.html:91
+#: templates/base.html:32 templates/base.html:102
 #: templates/blog/subscribe.html:4
 msgid "订阅"
 msgstr "Subscribe"
 
-#: templates/base.html:34
+#: templates/base.html:36
 msgid "语言"
 msgstr "Language"
 
-#: templates/base.html:46
+#: templates/base.html:48
 msgid "搜索文章…"
 msgstr "Search posts…"
 
-#: templates/base.html:46 templates/base.html:47
+#: templates/base.html:48 templates/base.html:49
 msgid "搜索"
 msgstr "Search"
 
-#: templates/base.html:59
+#: templates/base.html:61
 msgid "退出登录"
 msgstr "Log out"
 
-#: templates/base.html:65
+#: templates/base.html:67
 msgid "退出"
 msgstr "Log out"
 
-#: templates/base.html:70
+#: templates/base.html:72
 msgid "登录"
 msgstr "Log in"
 
-#: templates/base.html:87
+#: templates/base.html:77
+msgid "菜单"
+msgstr "Menu"
+
+#: templates/base.html:98
 msgid "基于 Django 构建 · 用文字记录思考"
 msgstr "Built with Django · Writing down thoughts"
 
-#: templates/base.html:90
+#: templates/base.html:101
 msgid "归档"
 msgstr "Archive"
 
-#: templates/base.html:92
+#: templates/base.html:103
 msgid "Privacy Policy"
 msgstr "Privacy Policy"
 
-#: templates/base.html:96 templates/blog/snake.html:55
+#: templates/base.html:107 templates/blog/snake.html:55
 #: templates/blog/tank.html:62
 msgid "暂停"
 msgstr "Pause"
 
-#: templates/base.html:97
+#: templates/base.html:108
 msgid "继续"
 msgstr "Resume"
 
-#: templates/base.html:98
+#: templates/base.html:109
 msgid "进行中"
 msgstr "Playing"
 
-#: templates/base.html:99
+#: templates/base.html:110
 msgid "游戏结束"
 msgstr "Game over"
 
-#: templates/base.html:100
+#: templates/base.html:111
 msgid "已暂停"
 msgstr "Paused"
 
-#: templates/base.html:101
+#: templates/base.html:112
 msgid "点击继续或按空格恢复游戏"
 msgstr "Click resume or press space to continue"
 
-#: templates/base.html:102
+#: templates/base.html:113
 msgid "再来一局"
 msgstr "Play again"
 
-#: templates/base.html:103 templates/blog/snake.html:21
+#: templates/base.html:114 templates/blog/snake.html:21
 #: templates/blog/snake.html:39 templates/blog/tank.html:21
 #: templates/blog/tank.html:43
 msgid "准备开始"
 msgstr "Ready"
 
-#: templates/base.html:104
+#: templates/base.html:115
 #, python-brace-format
 msgid "本局得分 {score} · 最高分 {best}"
 msgstr "Score {score} · Best {best}"
 
-#: templates/base.html:105
+#: templates/base.html:116
 #, python-brace-format
 msgid "剩余 {n} 条生命"
 msgstr "{n} lives left"
 
-#: templates/base.html:106
+#: templates/base.html:117
 #, python-brace-format
 msgid "第 {wave} 波来袭"
 msgstr "Wave {wave} incoming"
 
-#: templates/base.html:107
+#: templates/base.html:118
 msgid "第 1 波来袭"
 msgstr "Wave 1 incoming"
 
-#: templates/base.html:108
+#: templates/base.html:119
 #, python-brace-format
 msgid "本局得分 {score} · 抵达第 {wave} 波"
 msgstr "Score {score} · Reached wave {wave}"
 
-#: templates/base.html:109
+#: templates/base.html:120
 msgid "平局，再来一局？"
 msgstr "Draw. Play again?"
 
-#: templates/base.html:110
+#: templates/base.html:121
 msgid "你获胜！"
 msgstr "You win!"
 
-#: templates/base.html:111
+#: templates/base.html:122
 msgid "AI 获胜！"
 msgstr "AI wins!"
 
-#: templates/base.html:112
+#: templates/base.html:123
 msgid "黑棋"
 msgstr "Black"
 
-#: templates/base.html:113
+#: templates/base.html:124
 msgid "白棋"
 msgstr "White"
 
-#: templates/base.html:114
+#: templates/base.html:125
 msgid "获胜！"
 msgstr " wins!"
 
-#: templates/base.html:115 templates/blog/gomoku.html:21
+#: templates/base.html:126 templates/blog/gomoku.html:21
 msgid "你的回合"
 msgstr "Your turn"
 
-#: templates/base.html:116
+#: templates/base.html:127
 msgid "AI 思考中…"
 msgstr "AI thinking…"
 
-#: templates/base.html:117
+#: templates/base.html:128
 msgid "黑棋回合"
 msgstr "Black's turn"
 
-#: templates/base.html:118
+#: templates/base.html:129
 msgid "白棋回合"
 msgstr "White's turn"
 
-#: templates/base.html:119
+#: templates/base.html:130
 msgid "秒："
 msgstr "Seconds: "
 
-#: templates/base.html:120
+#: templates/base.html:131
 msgid "毫秒："
 msgstr "Milliseconds: "
 
-#: templates/base.html:121
+#: templates/base.html:132
 msgid "请输入 10 位（秒）或 13 位（毫秒）时间戳。"
 msgstr "Enter a 10-digit (seconds) or 13-digit (milliseconds) timestamp."
 
-#: templates/base.html:122
+#: templates/base.html:133
 msgid "时间戳无效。"
 msgstr "Invalid timestamp."
 
-#: templates/base.html:123
+#: templates/base.html:134
 msgid "本地时间："
 msgstr "Local time: "
 
-#: templates/base.html:124
+#: templates/base.html:135
 msgid "ISO："
 msgstr "ISO: "
 
-#: templates/base.html:125
+#: templates/base.html:136
 msgid "请输入有效的日期时间，例如 2026-11-22 22:00:00。"
 msgstr "Enter a valid date and time, e.g. 2026-11-22 22:00:00."
 
-#: templates/base.html:126
+#: templates/base.html:137
 msgid "请先输入 JSON 内容。"
 msgstr "Please enter JSON first."
 
-#: templates/base.html:127
+#: templates/base.html:138
 msgid "JSON 解析失败："
 msgstr "JSON parse failed: "
 
-#: templates/base.html:128
+#: templates/base.html:139
 msgid "请先输入内容。"
 msgstr "Please enter some content first."
 
-#: templates/base.html:129
+#: templates/base.html:140
 msgid "处理失败，请检查输入内容。"
 msgstr "Processing failed. Please check your input."
 
-#: templates/base.html:130
+#: templates/base.html:141
 msgid "链接已复制"
 msgstr "Link copied"
 
-#: templates/base.html:131
+#: templates/base.html:142
 msgid "复制失败，请手动选择"
 msgstr "Copy failed. Please select manually."
 
 #: templates/blog/ai_news.html:11
 msgid "精选值得长期关注的 AI 官方博客、科技媒体与研究来源，一站直达。"
-msgstr "A curated one-stop list of AI official blogs, tech media, and research sources worth following."
+msgstr ""
+"A curated one-stop list of AI official blogs, tech media, and research "
+"sources worth following."
 
 #: templates/blog/ai_news.html:12 templates/blog/tools.html:12
 msgid "持续更新"
@@ -555,7 +561,9 @@ msgstr "Gomoku"
 
 #: templates/blog/gomoku.html:11
 msgid "人机对战或本地双人对弈，执黑先行，先连成五子者获胜。"
-msgstr "Play against the AI or a friend locally. Black moves first; connect five in a row to win."
+msgstr ""
+"Play against the AI or a friend locally. Black moves first; connect five in "
+"a row to win."
 
 #: templates/blog/gomoku.html:12
 msgid "在线对弈"
@@ -567,7 +575,8 @@ msgstr "Match"
 
 #: templates/blog/gomoku.html:19
 msgid "点击棋盘交叉点落子，支持悔棋与重新开始。"
-msgstr "Click an intersection to place a stone. Undo and restart are supported."
+msgstr ""
+"Click an intersection to place a stone. Undo and restart are supported."
 
 #: templates/blog/gomoku.html:23
 msgid "对战模式"
@@ -657,7 +666,9 @@ msgstr "Notes on tech, <span>life and growth</span>"
 
 #: templates/blog/post_list.html:14
 msgid "这里是我的个人写作空间，关于技术、生活与一切值得记录的事。"
-msgstr "A personal space for writing about tech, life, and everything worth remembering."
+msgstr ""
+"A personal space for writing about tech, life, and everything worth "
+"remembering."
 
 #: templates/blog/post_list.html:18
 #, python-format
@@ -814,7 +825,9 @@ msgstr "Snake"
 msgid ""
 "吃掉果实让身体变长，别撞到墙和自己。方向键 / WASD 控制，手机可滑动或点方向"
 "键。"
-msgstr "Eat fruit to grow longer, but don't hit the walls or yourself. Use arrow keys / WASD; on mobile, swipe or tap the direction buttons."
+msgstr ""
+"Eat fruit to grow longer, but don't hit the walls or yourself. Use arrow "
+"keys / WASD; on mobile, swipe or tap the direction buttons."
 
 #: templates/blog/snake.html:12 templates/blog/tank.html:12
 msgid "街机小游戏"
@@ -871,7 +884,9 @@ msgstr "Subscribe to updates"
 
 #: templates/blog/subscribe.html:11
 msgid "用任意 RSS 阅读器订阅本站，新文章发布后会自动推送，不必反复回访。"
-msgstr "Subscribe with any RSS reader and get new posts automatically—no need to keep checking back."
+msgstr ""
+"Subscribe with any RSS reader and get new posts automatically—no need to "
+"keep checking back."
 
 #: templates/blog/subscribe.html:17
 msgid "选择订阅方式"
@@ -910,7 +925,10 @@ msgstr "Tank Battle"
 msgid ""
 "驾驶坦克守住阵地，击退一波又一波的敌军。方向键 / WASD 移动，空格 / J 开火，手"
 "机可用方向键与中央开火按钮。"
-msgstr "Drive a tank, hold the line, and repel wave after wave of enemies. Move with arrow keys / WASD, fire with Space / J; on mobile, use the direction buttons and the center fire button."
+msgstr ""
+"Drive a tank, hold the line, and repel wave after wave of enemies. Move with "
+"arrow keys / WASD, fire with Space / J; on mobile, use the direction buttons "
+"and the center fire button."
 
 #: templates/blog/tank.html:18
 msgid "防守战"
@@ -918,7 +936,9 @@ msgstr "Defense"
 
 #: templates/blog/tank.html:19
 msgid "击毁所有敌军坦克即可进入下一波，注意躲避敌方炮弹。"
-msgstr "Destroy all enemy tanks to advance to the next wave. Watch out for incoming shells."
+msgstr ""
+"Destroy all enemy tanks to advance to the next wave. Watch out for incoming "
+"shells."
 
 #: templates/blog/tank.html:30
 msgid "生命"
@@ -946,7 +966,8 @@ msgstr "Fire"
 
 #: templates/blog/tools.html:11
 msgid "一些日常会用到的小工具，全部在浏览器本地运行，数据不会上传。"
-msgstr "Handy everyday tools that run entirely in your browser—no data is uploaded."
+msgstr ""
+"Handy everyday tools that run entirely in your browser—no data is uploaded."
 
 #: templates/blog/tools.html:17
 msgid "时间戳转换"
@@ -1016,7 +1037,9 @@ msgstr "Decode"
 msgid ""
 "汇总热门 VPS 商家与套餐信息，追踪库存与补货动态，帮你在补货时第一时间发现好"
 "价。"
-msgstr "A roundup of popular VPS providers and plans, tracking stock and restocks so you can catch good deals early."
+msgstr ""
+"A roundup of popular VPS providers and plans, tracking stock and restocks so "
+"you can catch good deals early."
 
 #: templates/blog/vps_news.html:13
 msgid "库存参考"
@@ -1078,11 +1101,16 @@ msgstr "No matching plans. Try another keyword or filter."
 msgid ""
 "库存与价格由人工整理，可能滞后或变动，购买前请以服务商官网为准。部分链接可能"
 "包含推广参数。"
-msgstr "Stock and prices are curated manually and may be outdated or change. Please verify on the provider's official site before purchasing. Some links may contain affiliate parameters."
+msgstr ""
+"Stock and prices are curated manually and may be outdated or change. Please "
+"verify on the provider's official site before purchasing. Some links may "
+"contain affiliate parameters."
 
 #: templates/blog/yugioh.html:11
 msgid "卡组构筑、对局复盘与单卡收藏，都会在这里慢慢更新。"
-msgstr "Deck building, match reviews, and card collecting will be updated here over time."
+msgstr ""
+"Deck building, match reviews, and card collecting will be updated here over "
+"time."
 
 #: templates/blog/yugioh.html:12
 msgid "内容建设中"

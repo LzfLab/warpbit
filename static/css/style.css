@@ -78,6 +78,11 @@ pre {
     padding: 0 24px;
 }
 
+.site-header .container {
+    max-width: 1440px;
+    padding: 0 clamp(14px, 3vw, 40px);
+}
+
 /* ---------- Header ---------- */
 .site-header {
     position: sticky;
@@ -93,6 +98,7 @@ pre {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: nowrap;
     gap: 24px;
     height: 68px;
 }
@@ -101,6 +107,7 @@ pre {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
     color: var(--ink);
     font-weight: 700;
 }
@@ -130,18 +137,26 @@ pre {
 .header-right {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: clamp(10px, 1.6vw, 24px);
+    min-width: 0;
+}
+
+.nav-collapse {
+    display: contents;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 22px;
+    flex-wrap: nowrap;
+    gap: clamp(10px, 1.3vw, 20px);
 }
 
 .nav-links a,
 .nav-links .user-chip {
     position: relative;
+    flex-shrink: 0;
+    white-space: nowrap;
     color: var(--ink-soft);
     font-size: 0.92rem;
     font-weight: 500;
@@ -168,6 +183,7 @@ pre {
 
 .lang-switch {
     display: inline-flex;
+    flex-shrink: 0;
     padding: 3px;
     gap: 2px;
     border-radius: 999px;
@@ -200,6 +216,7 @@ pre {
 .auth-menu {
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     padding-left: 18px;
     margin-left: 2px;
     border-left: 1px solid var(--border);
@@ -290,6 +307,7 @@ pre {
 .search-form {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 6px;
     background: #f1f2f8;
     border: 1px solid transparent;
@@ -309,7 +327,7 @@ pre {
 }
 
 .search-form input {
-    width: 150px;
+    width: clamp(90px, 10vw, 150px);
     padding: 6px 0;
     border: none;
     background: transparent;
@@ -338,6 +356,126 @@ pre {
 
 .search-form button:hover {
     background: var(--accent-strong);
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 4px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-toggle:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(91, 91, 214, 0.12);
+}
+
+.nav-toggle span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink-soft);
+    transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.site-header.is-menu-open .nav-toggle span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.site-header.is-menu-open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+}
+
+.site-header.is-menu-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.site-header.is-collapsed .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 10px 12px;
+}
+
+.site-header.is-collapsed .header-right {
+    display: contents;
+}
+
+.site-header.is-collapsed .brand {
+    order: 1;
+}
+
+.site-header.is-collapsed .lang-switch {
+    order: 2;
+}
+
+.site-header.is-collapsed .auth-menu {
+    order: 3;
+    margin-left: auto;
+    padding-left: 0;
+    border-left: none;
+}
+
+.site-header.is-collapsed .search-form {
+    order: 5;
+    flex: 1 1 100%;
+    width: 100%;
+}
+
+.site-header.is-collapsed .search-form input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+.site-header.is-collapsed .nav-toggle {
+    display: inline-flex;
+    order: 4;
+}
+
+.site-header.is-collapsed .nav-collapse {
+    display: none;
+}
+
+.site-header.is-collapsed.is-menu-open .nav-collapse {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 12px clamp(14px, 3vw, 40px) 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    z-index: 60;
+}
+
+.site-header.is-collapsed.is-menu-open .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: 100%;
+}
+
+.site-header.is-collapsed.is-menu-open .nav-links a {
+    padding: 9px 0;
+}
+
+.site-header.is-collapsed.is-menu-open .nav-links a.is-active::after {
+    display: none;
 }
 
 /* ---------- Main ---------- */
@@ -2403,63 +2541,13 @@ main {
         padding: 24px 0 56px;
     }
 
-    /* 手机上让顶栏自然滚动，避免过高的吸顶栏遮挡内容 */
-    .site-header {
-        position: static;
-    }
-
-    .header-inner {
-        height: auto;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px 16px;
-        padding: 12px 0;
-    }
-
-    /* 拆开 header-right，让内部元素参与顶栏的换行布局 */
-    .header-right {
-        display: contents;
-    }
-
-    .brand {
-        order: 1;
+    .site-header.is-collapsed {
+        position: relative;
     }
 
     .brand-mark {
         width: 30px;
         height: 30px;
-    }
-
-    .auth-menu {
-        order: 2;
-        margin-left: auto;
-        padding-left: 0;
-        border-left: none;
-    }
-
-    .nav-links {
-        order: 3;
-        flex: 1 1 100%;
-        flex-wrap: wrap;
-        gap: 6px 18px;
-        padding-top: 10px;
-        border-top: 1px solid var(--border);
-    }
-
-    .nav-links a.is-active::after {
-        bottom: -8px;
-    }
-
-    .search-form {
-        order: 4;
-        flex: 1 1 100%;
-        width: 100%;
-    }
-
-    .search-form input {
-        flex: 1;
-        width: auto;
-        min-width: 0;
     }
 
     .home-hero {
@@ -2768,5 +2856,19 @@ main {
 
     .comment-form button {
         width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .site-header.is-collapsed .brand-name {
+        display: none;
+    }
+
+    .site-header.is-collapsed .brand {
+        gap: 0;
+    }
+
+    .site-header.is-collapsed .lang-switch .lang-btn {
+        padding: 4px 8px;
     }
 }
