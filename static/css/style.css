@@ -649,7 +649,7 @@ main {
 
 .quick-links-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
 }
 
@@ -760,6 +760,12 @@ main {
     --quick-fg: #0c4b33;
     --quick-bg: #e6f5ee;
     --quick-border: rgba(12, 75, 51, 0.3);
+}
+
+.quick-link-flightblog {
+    --quick-fg: #d95d1e;
+    --quick-bg: #fff0e6;
+    --quick-border: rgba(217, 93, 30, 0.3);
 }
 
 .feed-head {
@@ -2529,6 +2535,10 @@ main {
 
     .subscribe-layout {
         grid-template-columns: 1fr;
+    }
+
+    .quick-links-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
