@@ -343,8 +343,11 @@ msgstr "VPS Deals"
 msgid "游戏王"
 msgstr "Yu-Gi-Oh!"
 
-#: templates/base.html:31 templates/blog/tools.html:4
-#: templates/blog/tools.html:10
+#: templates/base.html:31
+msgid "工具宝"
+msgstr "ToolBox"
+
+#: templates/blog/tools.html:4 templates/blog/tools.html:10
 msgid "工具"
 msgstr "Tools"
 
@@ -661,14 +664,14 @@ msgid "最新内容"
 msgstr "Latest"
 
 #: templates/blog/post_list.html:13
-msgid "记录思考，<span>分享成长</span>"
-msgstr "Notes on tech, <span>life and growth</span>"
+msgid "探索技术，<span>记录日常</span>"
+msgstr "Explore tech, <span>record daily life</span>"
 
 #: templates/blog/post_list.html:14
-msgid "这里是我的个人写作空间，关于技术、生活与一切值得记录的事。"
+msgid "这里汇总编程技术、AI 与 VPS 资讯，也记录游戏和生活的点滴。"
 msgstr ""
-"A personal space for writing about tech, life, and everything worth "
-"remembering."
+"A collection of programming notes, AI and VPS news, plus little moments "
+"from gaming and daily life."
 
 #: templates/blog/post_list.html:18
 #, python-format

@@ -9,6 +9,7 @@
     <link rel="alternate" type="application/rss+xml" title="WarpBit RSS" href="{% url 'blog:post_feed' %}">
     <link rel="alternate" type="application/atom+xml" title="WarpBit Atom" href="{% url 'blog:post_feed_atom' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261212b">
+    <meta name="baidu-site-verification" content="codeva-jhNwjFIHWj" />
     <meta name="google-adsense-account" content="ca-pub-7311674354568913">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7311674354568913"
             crossorigin="anonymous"></script>
@@ -28,7 +29,7 @@
                         <a href="{% url 'blog:ai_news' %}" {% if request.resolver_match.url_name == 'ai_news' %}class="is-active"{% endif %}>{% translate "AI 资讯" %}</a>
                         <a href="{% url 'blog:vps_news' %}" {% if request.resolver_match.url_name == 'vps_news' %}class="is-active"{% endif %}>{% translate "VPS 资讯" %}</a>
                         <a href="{% url 'blog:yugioh' %}" {% if request.resolver_match.url_name == 'yugioh' %}class="is-active"{% endif %}>{% translate "游戏王" %}</a>
-                        <a href="{% url 'blog:tools' %}" {% if request.resolver_match.url_name == 'tools' %}class="is-active"{% endif %}>{% translate "工具" %}</a>
+                        <a href="{% url 'blog:tools' %}" {% if request.resolver_match.url_name == 'tools' %}class="is-active"{% endif %}>{% translate "工具宝" %}</a>
                         <a href="{% url 'blog:subscribe' %}" {% if request.resolver_match.url_name == 'subscribe' %}class="is-active"{% endif %}>{% translate "订阅" %}</a>
                     </nav>
                 </div>
