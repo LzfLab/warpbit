@@ -13,6 +13,7 @@ urlpatterns = [
     path('gomoku/', views.gomoku, name='gomoku'),
     path('snake/', views.snake, name='snake'),
     path('tank/', views.tank, name='tank'),
+    path('reaction/', views.reaction, name='reaction'),
     path('tools/', views.tools, name='tools'),
     path('ai/', views.ai_news, name='ai_news'),
     path('vps/', views.vps_news, name='vps_news'),

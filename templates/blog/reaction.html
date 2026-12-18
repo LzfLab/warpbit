@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% translate "反应速度测试" %} · WarpBit{% endblock %}
+{% block body_class %}page-reaction{% endblock %}
+
+{% block content %}
+    <section class="yu-hero reaction-hero">
+        <p class="hero-eyebrow">REACTION TEST</p>
+        <h2 class="yu-title">{% translate "反应速度测试" %}</h2>
+        <p class="yu-desc">{% translate "点击开始后等待方块变绿，变绿瞬间立刻点击，记录每次反应用时并查看排名。" %}</p>
+        <span class="yu-status">{% translate "反应挑战" %}</span>
+    </section>
+
+    <div class="reaction-layout">
+        <div class="gomoku-panel reaction-panel">
+            <div class="gomoku-head">
+                <div>
+                    <h3>{% translate "反应速度测试" %}</h3>
+                    <p class="gomoku-sub">{% translate "开始后等待方块变绿，变绿瞬间立刻点击。抢跑不算成绩。" %}</p>
+                </div>
+                <span class="gomoku-status reaction-status" id="reaction-status" data-state="ready">{% translate "准备开始" %}</span>
+            </div>
+
+            <div class="reaction-hud">
+                <div class="snake-score-box">
+                    <span>{% translate "本次用时" %}</span>
+                    <strong id="reaction-last">--</strong>
+                </div>
+                <div class="snake-score-box">
+                    <span>{% translate "历史最佳" %}</span>
+                    <strong id="reaction-best">--</strong>
+                </div>
+            </div>
+
+            <button type="button" class="reaction-stage" id="reaction-stage" data-state="idle">
+                <strong id="reaction-stage-title">{% translate "点击开始" %}</strong>
+                <span id="reaction-stage-hint">{% translate "开始后等待方块变绿，变绿瞬间立刻点击" %}</span>
+            </button>
+
+            <div class="reaction-form">
+                <label for="reaction-name">{% translate "昵称（用于排名）" %}</label>
+                <input type="text" id="reaction-name" maxlength="20" autocomplete="nickname" placeholder="{% translate '输入昵称（可选）' %}">
+            </div>
+
+            <form id="reaction-csrf" hidden>{% csrf_token %}</form>
+            <p class="reaction-message" id="reaction-message" aria-live="polite"></p>
+        </div>
+
+        <aside class="gomoku-panel reaction-rank-panel">
+            <div class="gomoku-head">
+                <div>
+                    <h3>{% translate "反应排名" %}</h3>
+                    <p class="gomoku-sub">{% translate "按用时从短到长排列前 10 名。" %}</p>
+                </div>
+            </div>
+            <ol class="reaction-ranking" id="reaction-ranking">
+                {% for item in leaderboard %}
+                    <li class="reaction-rank-item">
+                        <span class="reaction-rank-no">{{ item.rank }}</span>
+                        <span class="reaction-rank-text">
+                            <span class="reaction-rank-name">{% if item.name %}{{ item.name }}{% else %}{% translate "匿名玩家" %}{% endif %}</span>
+                            <time class="reaction-rank-date">{{ item.date }}</time>
+                        </span>
+                        <strong class="reaction-rank-time">{{ item.milliseconds }} ms</strong>
+                    </li>
+                {% empty %}
+                    <li class="reaction-rank-empty">{% translate "还没有记录，快来抢占第一名。" %}</li>
+                {% endfor %}
+            </ol>
+        </aside>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/reaction.js' %}"></script>
+{% endblock %}

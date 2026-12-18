@@ -1167,3 +1167,124 @@ msgstr "Drive a tank, hold the line, and repel wave after wave of enemies."
 #: templates/blog/yugioh.html:47
 msgid "开始战斗"
 msgstr "Start battle"
+
+#: templates/blog/yugioh.html:52
+msgid "看到方块变绿立刻点击，测测你的反应速度并挑战排名。"
+msgstr "Click as soon as the box turns green, test your reaction speed and climb the ranking."
+
+#: templates/blog/yugioh.html:53
+msgid "开始测试"
+msgstr "Start test"
+
+#: templates/blog/reaction.html:4 templates/blog/reaction.html:10
+#: templates/blog/reaction.html:16 templates/blog/yugioh.html:51
+msgid "反应速度测试"
+msgstr "Reaction Speed Test"
+
+#: templates/blog/reaction.html:12
+msgid "点击开始后等待方块变绿，变绿瞬间立刻点击，记录每次反应用时并查看排名。"
+msgstr "Click start, wait for the box to turn green, then click immediately. Track each reaction time and view the ranking."
+
+#: templates/blog/reaction.html:13
+msgid "反应挑战"
+msgstr "Reaction Challenge"
+
+#: templates/blog/reaction.html:19
+msgid "开始后等待方块变绿，变绿瞬间立刻点击。抢跑不算成绩。"
+msgstr "Wait for the box to turn green after starting, then click at once. Early clicks do not count."
+
+#: templates/blog/reaction.html:28
+msgid "本次用时"
+msgstr "This Run"
+
+#: templates/blog/reaction.html:32
+msgid "历史最佳"
+msgstr "Personal Best"
+
+#: templates/blog/reaction.html:37 templates/base.html:157
+msgid "点击开始"
+msgstr "Click to start"
+
+#: templates/blog/reaction.html:38 templates/base.html:158
+msgid "开始后等待方块变绿，变绿瞬间立刻点击"
+msgstr "Wait for the box to turn green, then click immediately"
+
+#: templates/blog/reaction.html:42
+msgid "昵称（用于排名）"
+msgstr "Nickname (for ranking)"
+
+#: templates/blog/reaction.html:43
+msgid "输入昵称（可选）"
+msgstr "Enter a nickname (optional)"
+
+#: templates/blog/reaction.html:53
+msgid "反应排名"
+msgstr "Reaction Ranking"
+
+#: templates/blog/reaction.html:54
+msgid "按用时从短到长排列前 10 名。"
+msgstr "Top 10 times ordered from fastest to slowest."
+
+#: templates/blog/reaction.html:65 templates/base.html:172
+msgid "匿名玩家"
+msgstr "Anonymous"
+
+#: templates/blog/reaction.html:71 templates/base.html:173
+msgid "还没有记录，快来抢占第一名。"
+msgstr "No records yet. Be the first to claim the top spot."
+
+#: templates/base.html:159
+msgid "等待变绿…"
+msgstr "Wait for green..."
+
+#: templates/base.html:160
+msgid "别急，看到绿色再点击"
+msgstr "Hold on and click when it turns green"
+
+#: templates/base.html:161
+msgid "点击！"
+msgstr "Click!"
+
+#: templates/base.html:162
+msgid "就是现在！"
+msgstr "Now!"
+
+#: templates/base.html:163
+msgid "太早了！"
+msgstr "Too early!"
+
+#: templates/base.html:164
+msgid "抢跑不计成绩，点击重新开始"
+msgstr "Early clicks do not count. Click to try again"
+
+#: templates/base.html:165
+msgid "用时 {ms} ms"
+msgstr "Time: {ms} ms"
+
+#: templates/base.html:166
+msgid "本次排名：第 {rank} 名 · 点击再来一次"
+msgstr "Rank: #{rank} · Click to try again"
+
+#: templates/base.html:167
+msgid "点击再来一次"
+msgstr "Click to try again"
+
+#: templates/base.html:168
+msgid "成绩保存失败，请稍后重试"
+msgstr "Failed to save score. Please try again later"
+
+#: templates/base.html:169
+msgid "等待中"
+msgstr "Waiting"
+
+#: templates/base.html:170
+msgid "可以点击"
+msgstr "Click now"
+
+#: templates/base.html:171
+msgid "抢跑"
+msgstr "Too early"
+
+#: templates/base.html:172
+msgid "已完成"
+msgstr "Done"

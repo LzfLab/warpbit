@@ -9,7 +9,7 @@
     <title>{% block title %}WarpBit{% endblock %}</title>
     <link rel="alternate" type="application/rss+xml" title="WarpBit RSS" href="{% url 'blog:post_feed' %}">
     <link rel="alternate" type="application/atom+xml" title="WarpBit Atom" href="{% url 'blog:post_feed_atom' %}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261212b">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261218a">
     <meta name="google-adsense-account" content="ca-pub-7311674354568913">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7311674354568913"
             crossorigin="anonymous"></script>
@@ -141,6 +141,24 @@
     {% translate "处理失败，请检查输入内容。" as i18n_process_fail %}
     {% translate "链接已复制" as i18n_copied %}
     {% translate "复制失败，请手动选择" as i18n_copy_fail %}
+    {% translate "点击开始" as i18n_reaction_idle %}
+    {% translate "开始后等待方块变绿，变绿瞬间立刻点击" as i18n_reaction_idle_hint %}
+    {% translate "等待变绿…" as i18n_reaction_waiting %}
+    {% translate "别急，看到绿色再点击" as i18n_reaction_waiting_hint %}
+    {% translate "点击！" as i18n_reaction_go %}
+    {% translate "就是现在！" as i18n_reaction_go_hint %}
+    {% translate "太早了！" as i18n_reaction_early %}
+    {% translate "抢跑不计成绩，点击重新开始" as i18n_reaction_early_hint %}
+    {% translate "用时 {ms} ms" as i18n_reaction_result %}
+    {% translate "本次排名：第 {rank} 名 · 点击再来一次" as i18n_reaction_result_hint %}
+    {% translate "点击再来一次" as i18n_reaction_again_hint %}
+    {% translate "成绩保存失败，请稍后重试" as i18n_reaction_save_fail %}
+    {% translate "等待中" as i18n_reaction_state_waiting %}
+    {% translate "可以点击" as i18n_reaction_state_go %}
+    {% translate "抢跑" as i18n_reaction_state_early %}
+    {% translate "已完成" as i18n_reaction_state_result %}
+    {% translate "匿名玩家" as i18n_reaction_anonymous %}
+    {% translate "还没有记录，快来抢占第一名。" as i18n_reaction_empty %}
     <script>
         window.WARPBIT_I18N = {
             pause: "{{ i18n_pause|escapejs }}",
@@ -178,7 +196,25 @@
             enterContent: "{{ i18n_enter_content|escapejs }}",
             processFail: "{{ i18n_process_fail|escapejs }}",
             copied: "{{ i18n_copied|escapejs }}",
-            copyFail: "{{ i18n_copy_fail|escapejs }}"
+            copyFail: "{{ i18n_copy_fail|escapejs }}",
+            reactionIdle: "{{ i18n_reaction_idle|escapejs }}",
+            reactionIdleHint: "{{ i18n_reaction_idle_hint|escapejs }}",
+            reactionWaiting: "{{ i18n_reaction_waiting|escapejs }}",
+            reactionWaitingHint: "{{ i18n_reaction_waiting_hint|escapejs }}",
+            reactionGo: "{{ i18n_reaction_go|escapejs }}",
+            reactionGoHint: "{{ i18n_reaction_go_hint|escapejs }}",
+            reactionEarly: "{{ i18n_reaction_early|escapejs }}",
+            reactionEarlyHint: "{{ i18n_reaction_early_hint|escapejs }}",
+            reactionResult: "{{ i18n_reaction_result|escapejs }}",
+            reactionResultHint: "{{ i18n_reaction_result_hint|escapejs }}",
+            reactionAgainHint: "{{ i18n_reaction_again_hint|escapejs }}",
+            reactionSaveFail: "{{ i18n_reaction_save_fail|escapejs }}",
+            reactionStateWaiting: "{{ i18n_reaction_state_waiting|escapejs }}",
+            reactionStateGo: "{{ i18n_reaction_state_go|escapejs }}",
+            reactionStateEarly: "{{ i18n_reaction_state_early|escapejs }}",
+            reactionStateResult: "{{ i18n_reaction_state_result|escapejs }}",
+            reactionAnonymous: "{{ i18n_reaction_anonymous|escapejs }}",
+            reactionEmpty: "{{ i18n_reaction_empty|escapejs }}"
         };
     </script>
     <script src="{% static 'js/header.js' %}?v=20261212b" defer></script>

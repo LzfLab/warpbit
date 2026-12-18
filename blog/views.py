@@ -2,14 +2,15 @@ from urllib.parse import quote
 
 from django.contrib.auth.models import User
 from django.core.paginator import Paginator
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from .forms import CommentForm
-from .models import Post, Tag
+from .models import Post, ReactionScore, Tag
 
 PAGE_SIZE = 5
 
@@ -320,6 +321,42 @@ def snake(request):
 
 def tank(request):
     return render(request, 'blog/tank.html')
+
+
+def reaction_leaderboard(limit=10):
+    scores = []
+    for index, score in enumerate(ReactionScore.objects.all()[:limit], start=1):
+        scores.append({
+            'rank': index,
+            'name': score.name,
+            'milliseconds': score.milliseconds,
+            'date': timezone.localtime(score.created_at).strftime('%Y-%m-%d'),
+        })
+    return scores
+
+
+def reaction(request):
+    if request.method == 'POST':
+        name = request.POST.get('name', '').strip()[:20]
+        try:
+            milliseconds = int(request.POST.get('milliseconds', ''))
+        except (TypeError, ValueError):
+            milliseconds = 0
+        if milliseconds < 1 or milliseconds > 60000:
+            return JsonResponse({'ok': False, 'error': 'invalid_time'}, status=400)
+        score = ReactionScore.objects.create(name=name, milliseconds=milliseconds)
+        rank = ReactionScore.objects.filter(milliseconds__lt=milliseconds).count() + 1
+        return JsonResponse({
+            'ok': True,
+            'rank': rank,
+            'score': {
+                'name': score.name,
+                'milliseconds': score.milliseconds,
+                'date': timezone.localtime(score.created_at).strftime('%Y-%m-%d'),
+            },
+            'leaderboard': reaction_leaderboard(),
+        })
+    return render(request, 'blog/reaction.html', {'leaderboard': reaction_leaderboard()})
 
 
 def privacy(request):

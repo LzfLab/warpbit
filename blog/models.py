@@ -82,6 +82,20 @@ class Post(models.Model):
         )
 
 
+class ReactionScore(models.Model):
+    name = models.CharField('昵称', max_length=20, blank=True)
+    milliseconds = models.PositiveIntegerField('反应用时（毫秒）')
+    created_at = models.DateTimeField('创建时间', auto_now_add=True)
+
+    class Meta:
+        ordering = ('milliseconds', 'created_at')
+        verbose_name = '反应速度成绩'
+        verbose_name_plural = '反应速度成绩'
+
+    def __str__(self):
+        return f'{self.name or "匿名玩家"}：{self.milliseconds} ms'
+
+
 class Comment(models.Model):
     post = models.ForeignKey(
         Post,
