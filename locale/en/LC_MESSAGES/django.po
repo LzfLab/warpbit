@@ -688,8 +688,8 @@ msgstr[0] "%(counter)s tag"
 msgstr[1] "%(counter)s tags"
 
 #: templates/blog/post_list.html:24
-msgid "开始阅读"
-msgstr "Start reading"
+msgid "开始探索"
+msgstr "Start exploring"
 
 #: templates/blog/post_list.html:35
 #, python-format

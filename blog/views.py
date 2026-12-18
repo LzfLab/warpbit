@@ -330,3 +330,7 @@ def health(request):
     response = HttpResponse('ok', content_type='text/plain')
     response['Cache-Control'] = 'no-store'
     return response
+
+
+def baidu_verify(request):
+    return HttpResponse('95c775f9d22f945c94ed9bbd11a1e6f4', content_type='text/plain')
